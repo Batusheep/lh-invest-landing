@@ -2,7 +2,7 @@
 @font-face { font-family: "Design Literata"; src: url("../assets/design-fonts/literata.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
 @font-face { font-family: "Design Onest"; src: url("../assets/design-fonts/onest-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20A0-20CF, U+2113; }
 @font-face { font-family: "Design Literata"; src: url("../assets/design-fonts/literata-latin.woff2") format("woff2"); font-weight: 200 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20A0-20CF, U+2113; }
-.brand-design { padding: 112px 32px 100px; overflow: hidden; isolation: isolate; clip-path: inset(0); background: linear-gradient(180deg, #fafbfc 0%, #f0f3f9 100%); }
+.brand-design { padding: 112px 32px 100px; overflow: clip; isolation: isolate; clip-path: inset(0); background: linear-gradient(180deg, #fafbfc 0%, #f0f3f9 100%); }
 .brand-design-inner { max-width: 1280px; margin: auto; display: grid; grid-template-columns: minmax(330px, .85fr) minmax(0, 1.65fr); gap: 48px; align-items: center; }
 .brand-design-copy { position: relative; z-index: 3; }
 .brand-design h2 { margin: 0; }
@@ -134,4 +134,10 @@
 @media (max-width: 800px) { .design-laptop { top: auto; bottom: 0; width: calc(100% - 100px); left: 24px; } .design-phone { right: 0; bottom: -7px; } .design-stage { height: 440px; } .design-podium { left: -25px; width: calc(100% + 65px); } }
 @media (max-width: 480px) { .design-stage { height: 330px; } .design-laptop { width: min(340px, calc(100% - 65px)); left: 0; } .design-podium::before { top: -30px; height: 60px; } }
 
-@media (min-width: 1101px) { .design-stage { translate: 0 -90px; } }
+@media (min-width: 1101px) {
+  .brand-design-inner { align-items: start; }
+  .design-preview-sticky { position: sticky; top: calc(var(--header-height) + 24px); min-width: 0; }
+  .design-stage { --stage-height: min(560px, max(180px, calc(100svh - var(--header-height) - 100px))); height: var(--stage-height); }
+  .design-laptop { width: min(850px, calc(100% - 80px), calc((var(--stage-height) - 31px) * 1.57575 + 28px)); }
+  .design-phone { height: min(423px, var(--stage-height)); width: min(205px, calc(var(--stage-height) * 205 / 423)); }
+}

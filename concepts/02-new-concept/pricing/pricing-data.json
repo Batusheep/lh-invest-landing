@@ -1,0 +1,173 @@
+{
+  "priceStatus": "test",
+  "visibleRows": 15,
+  "plans": [
+    {
+      "id": "light",
+      "name": "Лайт",
+      "price": 1000000,
+      "description": "Базовый набор для запуска платформы",
+      "featured": false
+    },
+    {
+      "id": "standard",
+      "name": "Стандарт",
+      "price": 2000000,
+      "description": "Больше инвестиционных инструментов и сценариев",
+      "featured": true
+    },
+    {
+      "id": "pro",
+      "name": "Про",
+      "price": 3000000,
+      "description": "Расширенная автоматизация и идентификация",
+      "featured": false
+    },
+    {
+      "id": "enterprise",
+      "name": "Энтерпрайз",
+      "price": 4000000,
+      "description": "Выпуск и оборот утилитарных цифровых прав",
+      "featured": false
+    }
+  ],
+  "features": [
+    {
+      "name": "Виртуальный счёт и журнал операций",
+      "availableFrom": "light"
+    },
+    {
+      "name": "Договоры и раскрытие информации",
+      "availableFrom": "light"
+    },
+    {
+      "name": "Email/SMS-уведомления и операторские уведомления",
+      "availableFrom": "light"
+    },
+    {
+      "name": "Кабинеты инвестора и эмитента",
+      "availableFrom": "light"
+    },
+    {
+      "name": "Ручная модерация и тикеты",
+      "availableFrom": "light"
+    },
+    {
+      "name": "Отчётность ЦБ",
+      "availableFrom": "light"
+    },
+    {
+      "name": "Выпуск акций (ИПР)",
+      "availableFrom": "light"
+    },
+    {
+      "name": "Краудлендинг",
+      "availableFrom": "light"
+    },
+    {
+      "name": "Анкета ПОД/ФТ, квалификация инвесторов",
+      "availableFrom": "light"
+    },
+    {
+      "name": "Email + пароль + SMS OTP",
+      "availableFrom": "light"
+    },
+    {
+      "name": "Мультиаккаунт: одна учётная запись — несколько профилей (инвестор-ФЛ, эмитент-ЮЛ, ИП) с переключением",
+      "availableFrom": "light"
+    },
+    {
+      "name": "Число интеграций",
+      "values": {
+        "light": "1",
+        "standard": "2–3",
+        "pro": "Все",
+        "enterprise": "Все"
+      }
+    },
+    {
+      "name": "Краудфандинг",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "Доска объявлений (P2P по заявкам)",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "Встречные предложения (биды)",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "База Росфинмониторинг",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "Авторасчёт НДФЛ",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "Аналитика инвестора/эмитента (дашборды)",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "Отчёты (операторские)",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "Чат по предложениям/займам (JivoSite)",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "REST API акцепта заявок",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "Встраиваемый виджет предложений",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "Платёжные системы (Т-Банк, Альфа-Банк)",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "DaData (обогащение реквизитов)",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "Кастомизация фронтенда",
+      "availableFrom": "standard"
+    },
+    {
+      "name": "Проверка ПДЛ (PEP)",
+      "availableFrom": "pro"
+    },
+    {
+      "name": "Уровни риска (24 критерия)",
+      "availableFrom": "pro"
+    },
+    {
+      "name": "ЕСИА, ЦПГ, Сбер ID",
+      "availableFrom": "pro"
+    },
+    {
+      "name": "Автомодерация (Yandex Vision)",
+      "availableFrom": "pro"
+    },
+    {
+      "name": "API для внешних систем (webhook, REST)",
+      "availableFrom": "pro"
+    },
+    {
+      "name": "УЦП (утилитарные цифровые права)",
+      "availableFrom": "enterprise"
+    },
+    {
+      "name": "Вторичный рынок УЦП",
+      "availableFrom": "enterprise"
+    },
+    {
+      "name": "Смарт-контракты УЦП, переводы/погашения/обособление УЦП",
+      "availableFrom": "enterprise"
+    }
+  ]
+}

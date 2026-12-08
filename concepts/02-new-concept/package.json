@@ -8,7 +8,8 @@
     "build:benefits": "node scripts/build-benefits.mjs",
     "build:icons": "node scripts/build-implementation-icons.mjs",
     "build:hero": "node scripts/build-hero-composition.mjs",
-    "build:shell": "node scripts/sync-page-shell.mjs"
+    "build:shell": "node scripts/sync-page-shell.mjs",
+    "build:pricing": "python pricing/generate-pricing.py"
   },
   "dependencies": {
     "lucide": "1.87.0",

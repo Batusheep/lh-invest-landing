@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Журнал проекта — Динамика</title>
+<link rel="icon" href="../shared/brand/logo-mark.svg">
+<style>
+@font-face{font-family:Golos;src:url('../shared/fonts/golos-variable.ttf');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#fafbfc;color:#17191e;font:15px/1.55 Golos,Arial,sans-serif}
+main{max-width:1280px;margin:auto;padding:42px 32px 64px}
+a{color:#0052ff;text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,5vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.15;margin:28px 0 8px}
+p{color:#585e68;margin:0 0 24px}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:24px;background:white;border:1px solid #dfe1e5;border-radius:16px}
+label{display:grid;gap:6px;font-size:13px;color:#585e68}
+input,select,button{font:inherit;color:#17191e;min-width:0;border:1px solid #dfe1e5;border-radius:8px;padding:10px 12px;background:white;width:100%}
+button{cursor:pointer;background:#eceef1;border-color:transparent}button:hover{background:#e0e4ea} :focus-visible{outline:2px solid #0052ff;outline-offset:2px}
+.search{grid-column:span 2}.actions{display:flex;align-items:flex-end}
+.results{display:flex;justify-content:space-between;margin:28px 0 10px;color:#585e68}
+.table{background:white;border:1px solid #dfe1e5;border-radius:16px;overflow:hidden}
+table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left}th,td{padding:16px;vertical-align:top;overflow-wrap:anywhere}th{font-size:13px;font-weight:500;color:#585e68;background:#eff4fc}td{border-top:1px solid #dfe1e5}th:first-child{width:130px}th:nth-child(2),th:nth-child(3){width:19%}td:first-child{font-variant-numeric:tabular-nums;color:#585e68}
+.empty{padding:36px;text-align:center;color:#585e68}
+@media(max-width:700px){main{padding:24px 16px}.filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px;gap:12px}.search{grid-column:span 2}.table{border:0;background:transparent}table,tbody,tr,td{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{background:#fff;border:1px solid #dfe1e5;border-radius:12px;margin-bottom:12px;padding:12px 16px}td{border:0;padding:5px 0}td::before{content:attr(data-label);display:block;color:#585e68;font-size:12px}}
+</style>
+</head>
+<body><main>
+<a href="../concepts/02-new-concept/index.html">← На сайт</a>
+<h1>Журнал работы над проектом</h1>
+<p>История изменений сайта «Динамика» · LH-Invest-Landing</p>
+<form class="filters" id="filters">
+<label class="search">Поиск по журналу<input id="search" type="search" placeholder="Что изменилось?"></label>
+<label>Сортировка<select id="sort"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="page">По странице (А–Я)</option><option value="section">По секции (А–Я)</option></select></label>
+<label>Страница<select id="page"></select></label>
+<label>Секция<select id="section"></select></label>
+<div class="actions"><button type="reset">Сбросить фильтры</button></div>
+<label>Дата от<input type="date" id="from"></label>
+<label>Дата до<input type="date" id="to"></label>
+</form>
+<div class="results" aria-live="polite"><span id="count"></span><span>Даты по Москве</span></div>
+<div class="table"><table><thead><tr><th>Дата</th><th>Страница</th><th>Секция</th><th>Что сделано</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>Нет записей по выбранным фильтрам.</div></div>
+</main>
+<script type="application/json" id="entries">[{"id": "2026-12-08-01-journal", "date": "2026-12-08", "order": 1, "page": "Проект", "section": "Журнал работы", "summary": "Создан журнал изменений с поиском, фильтрами по странице, секции и периоду, сортировкой и автономной HTML-страницей. Введено обязательное ведение журнала агентами во всех чатах проекта."}, {"id": "2026-12-08-02-menu", "date": "2026-12-08", "order": 2, "page": "Главная · концепция 02", "section": "Меню просмотра концепта", "summary": "В меню со знаком вопроса добавлена ссылка «Журнал работы», открывающая историю изменений в новой вкладке."}, {"id": "2026-12-08-03-button-on-tinted", "date": "2026-12-08", "order": 3, "page": "Главная · концепция 02", "section": "Рейтинг Рунета", "summary": "Добавлен общий модификатор белой вторичной кнопки на голубой поверхности и применён к кнопке «Подробнее». Правило закреплено в дизайн-системе."}, {"id": "2026-12-08-04-section-glow", "date": "2026-12-08", "order": 4, "page": "Главная · концепция 02", "section": "Весь сайт", "summary": "Сплошное чередование фонов заменено экспериментальным голубым свечением в выбранных секциях. При прокрутке меняются положение и интенсивность пятна; соседние секции белые."}, {"id": "2026-12-08-contact-morph-guard", "date": "2026-12-08", "order": 5, "page": "Проект", "section": "Обсудим ваш проект", "summary": "Добавлена защита морфинга контактных иконок от некорректного прогресса и перехода нулевой длительности при быстром наведении."}, {"id": "2026-12-08-06-footer", "date": "2026-12-08", "order": 6, "page": "Главная · концепция 02", "section": "Подвал", "summary": "Разработан и оформлен подвал сайта."}, {"id": "2026-12-08-07-pricing", "date": "2026-12-08", "order": 7, "page": "Главная · концепция 02", "section": "Тарифы", "summary": "Полностью переработана секция тарифов на основе четырёх редакций из документации GitLab. Создан единый источник данных для таблицы сравнения и скачиваемых файлов PDF и Excel; второй тариф выделен среди остальных."}, {"id": "2026-12-08-08-rating", "date": "2026-12-08", "order": 8, "page": "Главная · концепция 02", "section": "Рейтинг Рунета", "summary": "Добавлена отдельная секция о втором месте в Рейтинге Рунета 2026."}, {"id": "2026-12-08-09-hero-rating", "date": "2026-12-08", "order": 9, "page": "Главная · концепция 02", "section": "Первый экран", "summary": "Логотип «Динамики» в первом экране заменён на упоминание о втором месте в Рейтинге Рунета."}, {"id": "2026-12-08-10-lh-logo", "date": "2026-12-08", "order": 10, "page": "Весь сайт", "section": "Фирменный стиль", "summary": "Скорректирован цвет логотипа Landing Heroes для соответствия цветовой палитре сайта."}, {"id": "2026-12-08-11-contact-redesign", "date": "2026-12-08", "order": 11, "page": "Главная · концепция 02", "section": "Обсудим ваш проект", "summary": "Подготовлены варианты блока обратной связи с Евгением Кшняскиным и Арсением Акопяном вместо генерального директора. Переработаны бейджи и контактные кнопки."}, {"id": "2026-12-08-12-typography", "date": "2026-12-08", "order": 12, "page": "Весь сайт", "section": "Типографика", "summary": "Скорректированы размеры шрифтов и типографика сайта."}, {"id": "2026-12-09-mobile-01", "date": "2026-12-09", "order": 1, "page": "Главная · концепция 02", "section": "Мобильный хедер", "summary": "Закреплён нижний хедер с градиентным размытием, основной кнопкой и полноэкранным меню."}, {"id": "2026-12-09-mobile-02", "date": "2026-12-09", "order": 2, "page": "Главная · концепция 02", "section": "Первый экран", "summary": "Холст растянут по ширине, четыре интерфейсных фрагмента расположены 2×2 под знаком."}, {"id": "2026-12-09-mobile-03", "date": "2026-12-09", "order": 3, "page": "Главная · концепция 02", "section": "Базовый функционал", "summary": "Карточки переведены в горизонтальный слайдер с пагинацией."}, {"id": "2026-12-09-mobile-04", "date": "2026-12-09", "order": 4, "page": "Главная · концепция 02", "section": "Преимущества ядра", "summary": "Четыре карточки преимуществ переведены в горизонтальный слайдер."}, {"id": "2026-12-09-mobile-05", "date": "2026-12-09", "order": 5, "page": "Главная · концепция 02", "section": "Логотипы платформ", "summary": "Добавлена вторая строка логотипов со смещением по времени."}, {"id": "2026-12-09-mobile-06", "date": "2026-12-09", "order": 6, "page": "Главная · концепция 02", "section": "Регуляторная практика", "summary": "Три карточки регуляторной практики переведены в горизонтальный слайдер."}, {"id": "2026-12-09-mobile-07", "date": "2026-12-09", "order": 7, "page": "Главная · концепция 02", "section": "Рейтинг Рунета и кнопки", "summary": "Обычные кнопки на смартфонах занимают доступную ширину, включая кнопку рейтинга."}, {"id": "2026-12-09-mobile-08", "date": "2026-12-09", "order": 8, "page": "Главная · концепция 02", "section": "Кейсы", "summary": "Уменьшен отступ перед кнопками карточек проектов."}, {"id": "2026-12-09-mobile-09", "date": "2026-12-09", "order": 9, "page": "Главная · концепция 02", "section": "Настройка оформления", "summary": "Оставлен крупный смартфон, настройки вынесены в нижнюю прокручиваемую панель; добавлено автоматическое закрытие за пределами секции."}, {"id": "2026-12-09-mobile-10", "date": "2026-12-09", "order": 10, "page": "Главная · концепция 02", "section": "Тарифы", "summary": "Увеличены внутренние отступы мобильных карточек редакций."}, {"id": "2026-12-09-mobile-11", "date": "2026-12-09", "order": 11, "page": "Главная · концепция 02", "section": "FAQ", "summary": "Логотип увеличен в 2,5 раза, кнопка занимает всю ширину."}, {"id": "2026-12-09-mobile-12", "date": "2026-12-09", "order": 12, "page": "Главная · концепция 02", "section": "Бейджи команды", "summary": "Портреты, имена и должности выровнены по центру."}, {"id": "2026-12-09-mobile-13", "date": "2026-12-09", "order": 13, "page": "Главная · концепция 02", "section": "Форма обратной связи", "summary": "Иконка вложений перенесена над заголовком, кнопка растянута по ширине."}, {"id": "2026-12-09-mobile-14", "date": "2026-12-09", "order": 14, "page": "Главная · концепция 02", "section": "Подвал", "summary": "Увеличены области нажатия меню, контакты расположены вертикально, уменьшено увеличение логотипа CTA и разрешён естественный перенос подписи."}, {"id": "2026-12-09-mobile-viewer", "date": "2026-12-09", "order": 15, "page": "Главная · концепция 02", "section": "Мобильный хедер", "summary": "Кнопка справки поднята на 24 px над нижним хедером и скрывается при открытом меню или панели настройки дизайна."}, {"id": "2026-12-09-mobile-implementation-icons", "date": "2026-12-09", "order": 16, "page": "Главная · концепция 02", "section": "Внедрение", "summary": "На мобильных экранах иконки четырёх этапов перенесены над текстом, освободив ширину для описаний."}]</script>
+<script>
+const entries = JSON.parse(document.getElementById('entries').textContent);
+const $ = id => document.getElementById(id);
+const unique = values => [...new Set(values)].sort((a,b)=>a.localeCompare(b,'ru'));
+function options(id, values, selected=''){
+  const el=$(id);
+  el.replaceChildren(new Option('Все', ''), ...unique(values).map(v=>new Option(v,v)));
+  el.value=values.includes(selected)?selected:'';
+}
+function render(){
+  const page=$('page').value, section=$('section').value;
+  options('section',entries.filter(e=>!page||e.page===page).map(e=>e.section),section);
+  const query=$('search').value.trim().toLocaleLowerCase('ru');
+  const rows=entries.filter(e=>(!page||e.page===page)&&(!$('section').value||e.section===$('section').value)&&(!$('from').value||e.date>=$('from').value)&&(!$('to').value||e.date<=$('to').value)&&[e.page,e.section,e.summary,e.date].join(' ').toLocaleLowerCase('ru').includes(query));
+  const recent=(a,b)=>b.date.localeCompare(a.date)||b.order-a.order;
+  const sort=$('sort').value;
+  rows.sort((a,b)=>sort==='old'?-recent(a,b):sort==='page'||sort==='section'?a[sort].localeCompare(b[sort],'ru')||recent(a,b):recent(a,b));
+  $('rows').replaceChildren(...rows.map(e=>{
+    const tr=document.createElement('tr');
+    [e.date.split('-').reverse().join('.'),e.page,e.section,e.summary].forEach((value,i)=>{
+      const td=document.createElement('td');td.dataset.label=['Дата','Страница','Секция','Что сделано'][i];td.textContent=value;tr.append(td);
+    });return tr;
+  }));
+  $('count').textContent='Записей: '+rows.length+' из '+entries.length;
+  $('empty').hidden=rows.length!==0;
+}
+options('page',entries.map(e=>e.page));
+$('filters').addEventListener('input',render);
+$('filters').addEventListener('change',render);
+$('filters').addEventListener('submit',e=>e.preventDefault());
+$('filters').addEventListener('reset',()=>setTimeout(()=>{ $('page').value=''; $('section').value=''; render(); },0));
+render();
+</script>
+</body></html>

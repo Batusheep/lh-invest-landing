@@ -17,14 +17,14 @@
 .practice-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 15px; font-size: 13px; font-weight: 600; }
 @media (max-width: 380px) { .practice-ui { padding: 14px; } .practice-panel { padding: 12px; } .practice-panel-heading { flex-wrap: wrap; margin-bottom: 10px; } .practice-row { padding: 9px 0; } }
 .practice-label { color: var(--accent-ink); background: var(--accent-soft); padding: 4px 6px; border-radius: 5px; font-size: 10px; font-weight: 400; white-space: nowrap; }
-.practice-row { display: grid; grid-template-columns: 25px minmax(0, 1fr) 18px; align-items: center; gap: 8px; padding: 11px 0; border-top: 1px solid #e8ecf1; }
+.practice-row { display: grid; grid-template-columns: minmax(0, 1fr) 21px; align-items: center; gap: 8px; padding: 11px 0; border-top: 1px solid #e8ecf1; }
 .practice-doc { display: flex; color: #64758e; }
 .practice-doc svg { width: 21px; height: 21px; }
 .practice-check { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex: 0 0 18px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 11px; }
 .practice-server { display: flex; align-items: center; gap: 13px; padding: 16px 12px; border: 1px solid #dce2ea; border-radius: 7px; }
 .practice-server strong { display: block; font-size: 12px; font-weight: 400; }
 .practice-server small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted-on-tinted); }
-.practice-server-icon { display: grid; gap: 3px; width: 30px; flex-shrink: 0; }
+.practice-server-icon { margin-left: auto; display: grid; gap: 3px; width: 30px; flex-shrink: 0; }
 .practice-server-icon i { height: 8px; border: 1px solid #94a8cc; border-radius: 2px; position: relative; background: #f3f6fc; }
 .practice-server-icon i::after { content: ''; position: absolute; right: 3px; top: 2px; width: 2px; height: 2px; background: var(--accent); }
 .practice-live { display: block; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-left: auto; }

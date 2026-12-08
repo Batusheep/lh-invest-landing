@@ -81,3 +81,97 @@
   .pricing-card h3 { margin-bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .pricing-card::before, .pricing-light, .pricing-light::after { transition: none; } }
+.pricing-mobile{display:none}
+.pricing-head,.pricing-row{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr));gap:12px}
+.pricing-head{position:sticky;top:calc(var(--header-height) + 8px);z-index:3;background:var(--paper);padding:12px 0}
+.pricing-head>div{min-width:0}
+.pricing-label{align-self:end;color:var(--muted);padding:16px 8px}
+.pricing-card{display:flex;flex-direction:column;height:100%;padding:26px 14px 18px;overflow:visible}
+.pricing-card::before{border-radius:inherit}
+.pricing-card-accent{border-color:var(--accent)}
+.pricing-card-accent::before{opacity:1}
+.pricing-card-accent .pricing-light{background:var(--accent)}
+.pricing-light{left:14px}
+.pricing-card h3{margin:0 0 14px;font-size:clamp(18px,1.65vw,25px);overflow-wrap:anywhere}
+.pricing-price{margin:0 0 12px}
+.pricing-price strong{font-size:clamp(19px,2vw,30px);white-space:nowrap}
+.pricing-description{flex:1;font-size:14px;line-height:1.45;margin-bottom:20px}
+.pricing-action{margin-top:auto;padding-inline:7px;font-size:14px}
+.pricing-body{position:relative}
+.pricing-row{border-bottom:1px solid var(--line);min-height:54px}
+.pricing-row>div{display:flex;align-items:center;justify-content:center;min-width:0;padding:12px 8px;font-size:15px;line-height:1.4}
+.pricing-row>div:first-child{justify-content:flex-start;overflow-wrap:anywhere}
+.pricing-row>div:nth-child(3){background:var(--accent-soft)}
+.pricing-check{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#dce9ff;color:var(--accent)}
+.pricing-check svg{width:19px;height:19px}
+.pricing-minus{color:#a5aab3}
+.pricing-body:not(.is-expanded) [data-extra]{display:none}
+.pricing-fade{position:absolute;inset:auto 0 0;height:125px;pointer-events:none;background:linear-gradient(transparent,var(--paper))}
+.pricing-fade::before,.pricing-fade::after{content:"";position:absolute;inset:0;backdrop-filter:blur(3px);mask-image:linear-gradient(transparent,#000)}
+.pricing-fade::after{backdrop-filter:blur(9px);mask-image:linear-gradient(transparent 35%,#000)}
+.pricing-body.is-expanded .pricing-fade{display:none}
+.pricing-expand{display:flex;justify-content:center;padding-block:16px 36px}
+.pricing-chevron{display:inline-block;width:10px;height:10px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-5px;flex-shrink:0}
+[aria-expanded="true"] .pricing-chevron,details[open] .pricing-chevron{transform:rotate(225deg);margin-top:5px}
+.pricing-download{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;border:1px solid var(--line);background:var(--surface);padding:28px;border-radius:16px;margin-top:24px}
+.pricing-document{width:72px;height:72px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);border-radius:12px}
+.pricing-document svg{width:48px;height:48px}
+.pricing-download h3{margin:0 0 8px;font-size:22px}
+.pricing-download p{margin:0 0 6px;color:var(--muted)}
+.pricing-file-meta{font-size:13px;color:var(--muted)}
+@media(max-width:1050px){
+.pricing-desktop{display:none}
+.pricing-mobile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.pricing-card{padding:30px 24px 24px;height:auto}
+.pricing-card h3{font-size:27px}
+.pricing-price strong{font-size:32px}
+.pricing-description,.pricing-action{font-size:inherit}
+.pricing-details{margin-top:22px;border-top:1px solid var(--line)}
+.pricing-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 0;cursor:pointer;list-style:none}
+.pricing-details summary::-webkit-details-marker{display:none}
+.pricing-features{display:block;list-style:none;margin:14px 0 0;padding:0;border:0}
+.pricing-features li{padding:12px 0;border-top:1px solid var(--line);line-height:1.5;overflow-wrap:anywhere}
+.pricing-features li::before{display:none}
+}
+@media(max-width:760px){.pricing-mobile{grid-template-columns:minmax(0,1fr)}.pricing-download{grid-template-columns:1fr;gap:16px;padding:24px}.pricing-download .button{width:100%}}
+.pricing .pricing-price strong{font-size:clamp(18px,1.7vw,26px)}
+@media(max-width:1050px){.pricing .pricing-price strong{font-size:clamp(24px,7vw,32px)}}
+
+/* Compact desktop comparison header; editorial descriptions scroll with the rows. */
+.pricing-head .pricing-card { padding-block: 24px 18px; }
+.pricing-head .pricing-card h3 { margin-bottom: 12px; }
+.pricing-head .pricing-price { margin-bottom: 20px; }
+.pricing .pricing-head .pricing-price strong { font-size: clamp(17px, 1.6vw, 25px); }
+.pricing-head .pricing-label { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; align-items: flex-start; padding: 0 8px 14px; gap: 12px; }
+.pricing-brand-tile { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 16px; background: var(--accent); }
+.pricing-brand-tile img { display: block; width: 54px; height: 60px; }
+.pricing-description-row > div { color: var(--muted); text-align: center; padding-block: 18px; }
+.pricing-description-row > div:first-child { text-align: left; }
+
+/* Animated viewport: keep rows in layout until the closing motion finishes. */
+.pricing-body.is-animating { overflow: hidden; overflow-anchor: none; }
+.pricing-body.is-expanded .pricing-fade { display: block; opacity: 0; }
+.pricing-body.is-animating .pricing-fade { display: block; }
+
+/* Keep the pinned desktop tariff header compact. */
+.pricing .pricing-head .pricing-card h3 { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.2; margin-bottom: 10px; }
+.pricing .pricing-head .pricing-price strong { font-size: clamp(17px, 1.45vw, 22px); line-height: 1.1; }
+.pricing-head .pricing-price { margin-bottom: 14px; line-height: 1.1; }
+.pricing-head .pricing-card { padding-block: 20px 16px; }
+.pricing-brand-tile { width: 88px; height: 88px; }
+
+/* Integrated column headers: no separate floating cards or gutters. */
+.pricing-head, .pricing-row { gap: 0; }
+.pricing-head { padding-block: 0; border-bottom: 1px solid var(--line); }
+.pricing-head .pricing-card { border: 0; border-radius: 0; background: transparent; padding: 14px 12px 12px; }
+.pricing-head .pricing-card::before { border-radius: 0; }
+.pricing-head .pricing-card-accent { background: var(--accent-soft); }
+.pricing-head .pricing-light { left: 12px; }
+.pricing-head .pricing-action { width: 100%; }
+.pricing-head .pricing-label { padding: 0 8px 12px; gap: 8px; }
+.pricing-head .pricing-brand-tile { width: 76px; height: 76px; background: transparent; overflow: visible; position: relative; }
+.pricing-head .pricing-brand-tile img { position: absolute; left: 50%; top: 50%; width: calc(76px * 170 / 150); height: calc(76px * 170 / 150); max-width: none; transform: translate(-50%, -50%); }
+.pricing-document svg { width: 40px; height: 40px; }
+.pricing-download p { margin-bottom: 0; }
+.pricing-download-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media(max-width:760px){.pricing-download-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pricing-download-actions .button{padding-inline:8px}}

@@ -45,7 +45,7 @@ const iconSvg = icon => '<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
       const status = index < step ? 'done' : index === step ? 'running' : 'pending';
       item.row.dataset.status = status;
       const count = status === 'running' ? line : 0;
-      item.log.style.height = count ? `${4 + Math.min(count, 3) * 24}px` : '0px';
+      item.log.style.height = count ? `${6 + Math.min(count, 3) * 26}px` : '0px';
       item.log.setAttribute('aria-hidden', String(!count));
       item.lines.forEach((entry, i) => {
         const shown = i < count;

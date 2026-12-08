@@ -81,6 +81,19 @@ async function main() {
     [...section.querySelectorAll('fieldset')].forEach((group,i)=>group.querySelector('[data-value="'+defaults[i]+'"]').click());
     return {tested, backgroundChecks, customPicker:'open, HEX, validation, shorthand, hue, keyboard, Escape, outside click', screens:section.querySelectorAll('.design-platform').length, cards:section.querySelectorAll('.dp-card').length};
   })()`));
+  // The preview stays visible while the normal document scroll moves the controls.
+  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 500, deviceScaleFactor: 1, mobile: false });
+  const sticky = await evaluate(`(() => {
+    document.documentElement.style.scrollBehavior='auto';
+    const section=document.querySelector('#design'), preview=section.querySelector('.design-preview-sticky'), copy=section.querySelector('.brand-design-copy');
+    const y=copy.getBoundingClientRect().top+scrollY, top=parseFloat(getComputedStyle(preview).top);
+    scrollTo(0,y-top); const a=preview.getBoundingClientRect(), c=copy.getBoundingClientRect().top;
+    scrollTo(0,y-top+70); const b=preview.getBoundingClientRect(), d=copy.getBoundingClientRect().top;
+    scrollTo(0,section.offsetTop+section.offsetHeight); const end=preview.getBoundingClientRect();
+    return {position:getComputedStyle(preview).position,a:a.top,b:b.top,bottom:b.bottom,leftMovement:c-d,end:end.bottom};
+  })()`);
+  if(sticky.position!=='sticky'||Math.abs(sticky.a-sticky.b)>2||sticky.bottom>500||sticky.leftMovement<65||sticky.end>0) throw Error('Sticky layout: '+JSON.stringify(sticky));
+  console.log('Sticky layout:',sticky);
   for (const width of [1743, 1440, 1280, 1100, 900, 800, 640, 390, 320]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 1100, deviceScaleFactor: 1, mobile: false });
     await evaluate("document.documentElement.style.scrollBehavior='auto';document.querySelector('#design').scrollIntoView()");

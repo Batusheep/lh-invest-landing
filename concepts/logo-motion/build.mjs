@@ -37,17 +37,16 @@ function svg(mode){
 }
 for(const mode of [1,2])fs.writeFileSync(path.join(dir,`variant-${mode}.svg`),svg(mode));
 // Keep the approved baseline byte-for-byte identical to the original variant.
-fs.copyFileSync(path.join(dir,'variant-2.svg'),path.join(dir,'concept-0.svg'));
+fs.copyFileSync(path.join(dir,'variant-2.svg'),path.join(dir,'concept-7.svg'));
 
-const concepts=[
- {id:0,name:'Исходная перестановка',description:'Текущий вариант без изменений: синхронный переход, изменение формы и сборка.',duration:8},
+const concepts=[ {id:0,approved:true,name:'Колесо — общий масштаб',description:'Всё колесо уменьшается перед поворотом, прокручивается по часовой стрелке и возвращается к исходному размеру.',duration:10.8},
  {id:1,name:'Эстафета',description:'Модули начинают движение по очереди. Небольшая задержка создаёт волну по кругу.',duration:8.2},
  {id:2,name:'Орбита',description:'Знак раскрывается, секции проходят по внешним дугам и собираются в новых позициях.',duration:8.2},
  {id:3,name:'Подстройка перед посадкой',description:'В пути секция сохраняет свою форму. Контур меняется только при приближении к новой позиции.',duration:8.2},
  {id:4,name:'Разный темп',description:'Медленный старт, две быстрые перестановки и замедленная финальная сборка.',duration:6.6},
  {id:5,name:'Фиксация',description:'Модули останавливаются чуть раньше и коротким точным движением встают на место.',duration:8.2},
  {id:6,name:'Орбита + подстройка',description:'Движение по внешним дугам с сохранением формы в полёте и преобразованием перед посадкой.',duration:8.2},
- {id:7,name:'Колесо — общий масштаб',description:'Всё колесо уменьшается перед поворотом, прокручивается по часовой стрелке и возвращается к исходному размеру.',duration:10.8},
+ {id:7,name:'Исходная перестановка',description:'Текущий вариант без изменений: синхронный переход, изменение формы и сборка.',duration:8},
  {id:8,name:'Колесо — отдельные сегменты',description:'Каждый сегмент с небольшой задержкой сжимается вокруг своего центра. Колесо поворачивается, сегменты по очереди встают на место.',duration:10.8}
 ];
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -109,7 +108,7 @@ function advancedSVG(config){
  .replace('x="97" y="90" width="96" height="104"','x="65" y="65" width="150" height="150"');
 }
 function wheelSVG(config){
- const cx=140.385,cy=140,outer=49.615,inner=25.385;
+ const cx=140.385,cy=140,outer=config.id===0?Math.hypot(49,3.75):49.615,inner=25.385;
  const gap=7.5;
  const polar=(radius,angle)=>[cx+radius*Math.cos(angle*Math.PI/180),cy+radius*Math.sin(angle*Math.PI/180)].map(n=>Number(n.toFixed(4))).join(' ');
  // Offset BOTH radial edges by gap/2. The angle at the inner radius must
@@ -126,7 +125,7 @@ function wheelSVG(config){
  // When it exits, it remains behind the mask until its next entrance.
  // At the loop boundary B and C reset only in the fully hidden left half.
  const angles=[[0,0,180,180,180,180,360,360],[-180,-180,0,0,180,180,180,180],[-180,-180,-180,-180,0,0,180,180]];
- const spline=config.id===7?'.65 0 .15 1':'.42 0 .58 1';
+ const spline=config.id===0?'.65 0 .15 1':'.42 0 .58 1';
  function scaleAnimation(index=0){
   const stagger=config.id===8?index*.065:0,minimum=config.id===8?.72:.82;
   const keys=[[0,1]];
@@ -151,7 +150,7 @@ function wheelSVG(config){
   }).join('');
   return `<g id="chart-${i+1}" transform="rotate(${angles[i][0]} ${cx} ${cy})">${paths}<animateTransform attributeName="transform" type="rotate" dur="${config.duration}s" repeatCount="indefinite" calcMode="spline" keyTimes="${times.join(';')}" keySplines="${times.slice(1).map(()=>spline).join(';')}" values="${angles[i].map(a=>`${a} ${cx} ${cy}`).join(';')}"/></g>`;
  }).join('\n');
- const moving=config.id===7?scaleAround(wheels,cx,cy,0):wheels;
+ const moving=config.id===0?scaleAround(wheels,cx,cy,0):wheels;
  const graphics=`<g id="fixed-left" fill="white"><path d="${parts[0]}"/><path d="${parts[1]}"/></g><g class="motion" clip-path="url(#wheel-window)" fill="white">${moving}</g><g class="still" fill="white"><path d="${parts[2]}"/><path d="${parts[3]}"/></g>`;
  return source.replace('preserveAspectRatio="none"','preserveAspectRatio="xMidYMid meet"')
  .replace('viewBox="0 0 280 280"','viewBox="55 55 170 170" role="img" aria-labelledby="title"')
@@ -160,11 +159,11 @@ function wheelSVG(config){
  .replace('<defs>',`<defs><clipPath id="wheel-window"><rect x="${cx}" y="80" width="65" height="120"/></clipPath>`)
  .replace('x="97" y="90" width="96" height="104"','x="75" y="75" width="130" height="130"');
 }
-for(const config of concepts.slice(1))fs.writeFileSync(path.join(dir,`concept-${config.id}.svg`),config.id>=7?wheelSVG(config):advancedSVG(config));
+for(const config of concepts.filter(config=>config.id!==7))fs.writeFileSync(path.join(dir,`concept-${config.id}.svg`),(config.id===0||config.id===8)?wheelSVG(config):advancedSVG(config));
 fs.writeFileSync(path.join(dir,'concepts.json'),JSON.stringify(concepts,null,2)+'\n');
 const cards=concepts.map(c=>`<article id="concept-${c.id}">
 <div class="stage"><object data="concept-${c.id}.svg" type="image/svg+xml" aria-label="Концепция ${c.id}: ${c.name}">Анимированный логотип</object></div>
-<h2><span>${c.id}</span> ${c.name}</h2><p>${c.description}</p>
+<h2><span>${c.id}</span> ${c.name}${c.approved?' <small class="approved-badge">Утвержденный</small>':''}</h2><p>${c.description}</p>
 <div class="controls"><button type="button" data-action="pause" aria-pressed="false">Пауза</button><button type="button" data-action="restart">Сначала</button><a href="concept-${c.id}.svg" download>SVG</a></div>
 </article>`).join('\n');
 const html=fs.readFileSync(path.join(dir,'index.html'),'utf8').replaceAll('article:last-child','article#concept-6');

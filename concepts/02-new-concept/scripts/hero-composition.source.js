@@ -34,7 +34,7 @@ const checkPaths = bladePaths.map((_, i) => {
   const narrow = matchMedia('(max-width: 760px)');
   const INTRO = 4800;
   const PLAYBACK_RATE = .5;
-  // Desktop uses all eight; mobile retains only the original three scenes.
+  // Desktop uses all eight; mobile retains only the four scenes.
   let order = [];
   const introAnimations = [];
   const statusIcons = slots.map(slot => {
@@ -299,7 +299,7 @@ const checkPaths = bladePaths.map((_, i) => {
     if (narrow.matches || reduced.matches) time = Math.max(time, INTRO);
     heldTransitions.forEach(animation => animation.cancel());
     heldTransitions = [];
-    order = narrow.matches ? [0, 2, 1] : [0, 5, 2, 3, 6, 7, 1, 4];
+    order = narrow.matches ? [0, 2, 1, 6] : [0, 5, 2, 3, 6, 7, 1, 4];
     updateOutline();
     buildIntro();
     clearSlots();

@@ -47,6 +47,9 @@ async function main() {
   if(JSON.stringify(reduced)!==JSON.stringify(await sample())) throw Error('Reduced motion animation still running');
   for(const width of [1440,390,320]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:1200,deviceScaleFactor:1,mobile:false});
+    await sleep(350);
+    const placement=await evaluate(`Array.from(document.querySelectorAll('.implementation-step')).every(e=>{const i=e.querySelector('.implementation-icon').getBoundingClientRect(),h=e.querySelector('h3').getBoundingClientRect();return innerWidth<=760?i.bottom<=h.top&&Math.abs(i.left-h.left)<1:i.right<=h.left})`);
+    if(!placement) throw Error('Unexpected icon placement at '+width);
     const overflow=await evaluate('document.documentElement.scrollWidth>innerWidth');
     if(overflow) throw Error('Horizontal overflow at '+width);
     const clip=await evaluate("(()=>{const r=document.querySelector('#implementation').getBoundingClientRect();return {x:r.x,y:r.y+scrollY,width:r.width,height:r.height,scale:1}})()");

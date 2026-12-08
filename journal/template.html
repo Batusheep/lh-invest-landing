@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Журнал проекта — Динамика</title>
+<link rel="icon" href="../shared/brand/logo-mark.svg">
+<style>
+@font-face{font-family:Golos;src:url('../shared/fonts/golos-variable.ttf');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#fafbfc;color:#17191e;font:15px/1.55 Golos,Arial,sans-serif}
+main{max-width:1280px;margin:auto;padding:42px 32px 64px}
+a{color:#0052ff;text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,5vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.15;margin:28px 0 8px}
+p{color:#585e68;margin:0 0 24px}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:24px;background:white;border:1px solid #dfe1e5;border-radius:16px}
+label{display:grid;gap:6px;font-size:13px;color:#585e68}
+input,select,button{font:inherit;color:#17191e;min-width:0;border:1px solid #dfe1e5;border-radius:8px;padding:10px 12px;background:white;width:100%}
+button{cursor:pointer;background:#eceef1;border-color:transparent}button:hover{background:#e0e4ea} :focus-visible{outline:2px solid #0052ff;outline-offset:2px}
+.search{grid-column:span 2}.actions{display:flex;align-items:flex-end}
+.results{display:flex;justify-content:space-between;margin:28px 0 10px;color:#585e68}
+.table{background:white;border:1px solid #dfe1e5;border-radius:16px;overflow:hidden}
+table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left}th,td{padding:16px;vertical-align:top;overflow-wrap:anywhere}th{font-size:13px;font-weight:500;color:#585e68;background:#eff4fc}td{border-top:1px solid #dfe1e5}th:first-child{width:130px}th:nth-child(2),th:nth-child(3){width:19%}td:first-child{font-variant-numeric:tabular-nums;color:#585e68}
+.empty{padding:36px;text-align:center;color:#585e68}
+@media(max-width:700px){main{padding:24px 16px}.filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px;gap:12px}.search{grid-column:span 2}.table{border:0;background:transparent}table,tbody,tr,td{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{background:#fff;border:1px solid #dfe1e5;border-radius:12px;margin-bottom:12px;padding:12px 16px}td{border:0;padding:5px 0}td::before{content:attr(data-label);display:block;color:#585e68;font-size:12px}}
+</style>
+</head>
+<body><main>
+<a href="../concepts/02-new-concept/index.html">← На сайт</a>
+<h1>Журнал работы над проектом</h1>
+<p>История изменений сайта «Динамика» · LH-Invest-Landing</p>
+<form class="filters" id="filters">
+<label class="search">Поиск по журналу<input id="search" type="search" placeholder="Что изменилось?"></label>
+<label>Сортировка<select id="sort"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="page">По странице (А–Я)</option><option value="section">По секции (А–Я)</option></select></label>
+<label>Страница<select id="page"></select></label>
+<label>Секция<select id="section"></select></label>
+<div class="actions"><button type="reset">Сбросить фильтры</button></div>
+<label>Дата от<input type="date" id="from"></label>
+<label>Дата до<input type="date" id="to"></label>
+</form>
+<div class="results" aria-live="polite"><span id="count"></span><span>Даты по Москве</span></div>
+<div class="table"><table><thead><tr><th>Дата</th><th>Страница</th><th>Секция</th><th>Что сделано</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>Нет записей по выбранным фильтрам.</div></div>
+</main>
+<script type="application/json" id="entries"><!--ENTRIES--></script>
+<script>
+const entries = JSON.parse(document.getElementById('entries').textContent);
+const $ = id => document.getElementById(id);
+const unique = values => [...new Set(values)].sort((a,b)=>a.localeCompare(b,'ru'));
+function options(id, values, selected=''){
+  const el=$(id);
+  el.replaceChildren(new Option('Все', ''), ...unique(values).map(v=>new Option(v,v)));
+  el.value=values.includes(selected)?selected:'';
+}
+function render(){
+  const page=$('page').value, section=$('section').value;
+  options('section',entries.filter(e=>!page||e.page===page).map(e=>e.section),section);
+  const query=$('search').value.trim().toLocaleLowerCase('ru');
+  const rows=entries.filter(e=>(!page||e.page===page)&&(!$('section').value||e.section===$('section').value)&&(!$('from').value||e.date>=$('from').value)&&(!$('to').value||e.date<=$('to').value)&&[e.page,e.section,e.summary,e.date].join(' ').toLocaleLowerCase('ru').includes(query));
+  const recent=(a,b)=>b.date.localeCompare(a.date)||b.order-a.order;
+  const sort=$('sort').value;
+  rows.sort((a,b)=>sort==='old'?-recent(a,b):sort==='page'||sort==='section'?a[sort].localeCompare(b[sort],'ru')||recent(a,b):recent(a,b));
+  $('rows').replaceChildren(...rows.map(e=>{
+    const tr=document.createElement('tr');
+    [e.date.split('-').reverse().join('.'),e.page,e.section,e.summary].forEach((value,i)=>{
+      const td=document.createElement('td');td.dataset.label=['Дата','Страница','Секция','Что сделано'][i];td.textContent=value;tr.append(td);
+    });return tr;
+  }));
+  $('count').textContent='Записей: '+rows.length+' из '+entries.length;
+  $('empty').hidden=rows.length!==0;
+}
+options('page',entries.map(e=>e.page));
+$('filters').addEventListener('input',render);
+$('filters').addEventListener('change',render);
+$('filters').addEventListener('submit',e=>e.preventDefault());
+$('filters').addEventListener('reset',()=>setTimeout(()=>{ $('page').value=''; $('section').value=''; render(); },0));
+render();
+</script>
+</body></html>
