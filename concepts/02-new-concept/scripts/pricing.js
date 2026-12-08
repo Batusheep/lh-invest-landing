@@ -32,7 +32,7 @@
     fade.getAnimations().forEach(a => a.cancel());
     expanded = !expanded;
     button.setAttribute('aria-expanded', String(expanded));
-    button.textContent = expanded ? 'Свернуть сравнение' : 'Показать все возможности';
+    button.textContent = expanded ? 'Свернуть сравнение' : 'Развернуть сравнение';
 
     body.classList.remove('is-animating');
     body.classList.toggle('is-expanded', expanded);
@@ -66,3 +66,11 @@
     };
   });
 })();
+
+// Match the desktop comparison action labels in the card layout.
+document.querySelectorAll('.pricing-mobile .pricing-details').forEach(details => {
+  const label = details.querySelector('summary').firstChild;
+  const sync = () => { label.textContent = details.open ? 'Свернуть сравнение ' : 'Развернуть сравнение '; };
+  details.addEventListener('toggle', sync);
+  sync();
+});

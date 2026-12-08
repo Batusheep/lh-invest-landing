@@ -443,12 +443,13 @@ footer.section-placeholder { min-height: 180px; }
 .placeholder-anchor { position: absolute; top: 0; }
 @media (max-width: 760px) { .section-placeholder { min-height: 240px; padding: 40px 24px; } }
 
-/* Experimental scroll-responsive light, without solid section stripes. */
-main > section[class] { background: var(--surface); }
-main > section[data-section-glow] {
-  background: radial-gradient(ellipse 50% 36% at var(--glow-x, 70%) var(--glow-y, 50%), rgb(var(--section-glow-rgb) / var(--glow-alpha, 0.12)) 0%, rgb(var(--section-glow-rgb) / calc(var(--glow-alpha, 0.12) * .55)) 40%, transparent 100%), var(--surface);
+/* Shared background: section markers guide the light, but never clip it. */
+main { position: relative; isolation: isolate; background: var(--surface); }
+main > section[class] { background: transparent; }
+.section-glow-layer { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: clip; }
+.section-glow-spot {
+  position: absolute; width: clamp(480px, 84vw, 1520px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle closest-side, rgb(var(--section-glow-rgb) / var(--glow-alpha, 0)) 0%, rgb(var(--section-glow-rgb) / calc(var(--glow-alpha, 0) * .55)) 40%, transparent 100%);
+  transform: translate(-50%, -50%);
 }
-@media (max-width: 760px) {
-  main > section[data-section-glow] { background-size: 150% 100%; background-position: center; }
-}
-@media print { main > section[data-section-glow] { background: var(--surface); } }
+@media print { .section-glow-layer { display: none; } }

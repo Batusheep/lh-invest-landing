@@ -36,7 +36,7 @@
  .hero-fragment .ui-offer-heading {flex-wrap:wrap}
  .hero-fragment .ui-offer-metrics {margin:3px 0}
  .hero-fragment .ui-offer-metrics > div {padding:2px 0}
- .capabilities-grid,.benefits-cards,.team-benefits {display:grid;grid-auto-flow:column;grid-auto-columns:100%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px!important;min-width:0}
+ .capabilities-grid,.benefits-cards,.team-benefits {display:grid;grid-auto-flow:column;grid-auto-columns:100%;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px!important;min-width:0}
  :is(.capabilities-grid,.benefits-cards,.team-benefits)>article {scroll-snap-align:start;scroll-snap-stop:always;min-width:0}
  .mobile-pagination {display:flex;width:max-content;max-width:100%;margin:14px auto 0;padding:2px 5px;gap:0;border-radius:999px;background:var(--surface-muted);align-items:center}
  .mobile-pagination button {display:grid;place-items:center;width:16px;height:22px;border:0;background:transparent;padding:0}

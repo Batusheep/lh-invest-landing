@@ -57,7 +57,7 @@ def card(i, mobile=False):
             v = vs[i]
             if v is not False:
                 items.append('<li>'+escape(label)+((': '+escape(str(v))) if v is not True else '')+'</li>')
-        details = '<details class="pricing-details"><summary>Все возможности <span class="pricing-chevron" aria-hidden="true"></span></summary><ul class="pricing-features">'+''.join(items)+'</ul></details>'
+        details = '<details class="pricing-details"><summary>Развернуть сравнение <span class="pricing-chevron" aria-hidden="true"></span></summary><ul class="pricing-features">'+''.join(items)+'</ul></details>'
     accent = ' pricing-card-accent' if p['featured'] else ''
     button = 'primary' if p['featured'] else 'secondary'
     price = format(p['price'], ',').replace(',', ' ')
