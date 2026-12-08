@@ -169,3 +169,20 @@ for(const card of document.querySelectorAll('.pricing-download')){
   link.addEventListener('blur',()=>{focused=false;update()});
  }
 }
+
+
+// Mobile footer: one shared clock triggers the existing reversible morphs together.
+(() => {
+ const cards=[...document.querySelectorAll('.site-footer--mic-motion .footer-direct .footer-contact')];
+ if(!cards.length)return;
+ const mobile=matchMedia('(max-width:760px)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let visible=false,timer=0,alternate=false,running=false;
+ const fire=state=>cards.forEach(card=>card.dispatchEvent(new PointerEvent(state?'pointerenter':'pointerleave')));
+ function stop(){clearTimeout(timer);if(running){running=false;alternate=false;fire(false)}}
+ function tick(){if(!mobile.matches||reduced.matches||document.hidden||!visible){stop();return}alternate=!alternate;fire(alternate);timer=setTimeout(tick,2400)}
+ function sync(){if(mobile.matches&&!reduced.matches&&!document.hidden&&visible){if(!running){running=true;timer=setTimeout(tick,1600)}}else stop()}
+ // Touch-generated hover must not compete with the shared cycle. Desktop handlers are unchanged.
+ for(const card of cards)for(const type of ['pointerenter','pointerleave','pointercancel'])card.addEventListener(type,e=>{if(mobile.matches&&e.isTrusted)e.stopImmediatePropagation()},true);
+ const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()});observer.observe(cards[0].closest('.footer-direct'));
+ mobile.addEventListener('change',sync);reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',stop);
+})();

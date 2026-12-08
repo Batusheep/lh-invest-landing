@@ -1,5 +1,5 @@
 /* Smartphone-specific layouts; desktop remains unchanged. */
-.mobile-pagination,.mobile-design-trigger,.mobile-design-close,.mobile-logo-row {display:none}
+.mobile-pagination,.mobile-design-trigger,.mobile-design-close,.mobile-logo-row,.mobile-design-drawer {display:none}
 @media(max-width:760px){
  body {padding-bottom:calc(76px + env(safe-area-inset-bottom))}
  .site-header {inset:auto 0 0;z-index:20}
@@ -37,9 +37,9 @@
  .hero-fragment .ui-offer-metrics {margin:3px 0}
  .hero-fragment .ui-offer-metrics > div {padding:2px 0}
  .capabilities-grid,.benefits-cards,.team-benefits {display:grid;grid-auto-flow:column;grid-auto-columns:100%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px!important;min-width:0}
- :is(.capabilities-grid,.benefits-cards,.team-benefits)>article {scroll-snap-align:start;min-width:0}
- .mobile-pagination {display:flex;width:max-content;max-width:100%;margin:14px auto 0;padding:4px 8px;gap:2px;border-radius:999px;background:var(--surface-muted);align-items:center}
- .mobile-pagination button {display:grid;place-items:center;width:22px;height:28px;border:0;background:transparent;padding:0}
+ :is(.capabilities-grid,.benefits-cards,.team-benefits)>article {scroll-snap-align:start;scroll-snap-stop:always;min-width:0}
+ .mobile-pagination {display:flex;width:max-content;max-width:100%;margin:14px auto 0;padding:2px 5px;gap:0;border-radius:999px;background:var(--surface-muted);align-items:center}
+ .mobile-pagination button {display:grid;place-items:center;width:16px;height:22px;border:0;background:transparent;padding:0}
  .mobile-pagination button::after {content:"";width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.45}
  .mobile-pagination button[aria-current=true]::after {background:var(--accent);opacity:1;width:10px;height:10px}
  .mobile-logo-row {display:block;margin-top:12px}
@@ -64,11 +64,15 @@
  .mobile-design-trigger {display:block;position:fixed;top:0;left:0;right:0;z-index:18;padding:12px 20px 24px;visibility:hidden;transform:translateY(-110%);transition:transform .25s,visibility .25s;isolation:isolate}
  .mobile-design-trigger::before {content:"";position:absolute;inset:0;z-index:-1;backdrop-filter:blur(18px);mask-image:linear-gradient(#000 40%,transparent);background:linear-gradient(rgba(255,255,255,.9),transparent)}
  .mobile-design-visible:not(.mobile-design-open) .mobile-design-trigger {visibility:visible;transform:none}
- .design-controls {position:fixed;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom));height:40dvh;overflow:auto;overscroll-behavior:contain;z-index:19;background:var(--surface);border-radius:20px 20px 0 0;box-shadow:0 -12px 36px rgba(0,0,0,.12);padding:16px 20px 24px;visibility:hidden;transform:translateY(130%);transition:transform .3s,visibility .3s}
- .mobile-design-open .design-controls {visibility:visible;transform:none}
- .mobile-design-close {display:block;justify-self:end}
+ .mobile-design-drawer {display:grid;grid-template-rows:16px minmax(0,1fr) auto;position:fixed;left:0;right:0;bottom:0;height:40dvh;min-height:180px;z-index:30;background:var(--surface);border-radius:20px 20px 0 0;box-shadow:0 -12px 36px rgba(0,0,0,.12);overflow:hidden;visibility:hidden;transform:translateY(105%);transition:transform .3s,visibility .3s}
+ .mobile-design-open .mobile-design-drawer {visibility:visible;transform:none}
+ .mobile-design-rim {background:var(--surface)}
+ .mobile-design-drawer .design-controls {min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 16px;align-content:start;}
+ .mobile-design-footer {padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+ .mobile-design-close {display:flex;width:100%;}
+ .mobile-design-open .site-header {pointer-events:none}
 }
-@media(prefers-reduced-motion:reduce){.mobile-design-trigger,.design-controls{transition:none}}
+@media(prefers-reduced-motion:reduce){.mobile-design-trigger,.mobile-design-drawer{transition:none}}
 
 @media(max-width:760px){
  .brand-design {clip-path:none;overflow:visible;isolation:auto}
@@ -94,4 +98,13 @@
  .design-stage {height:min(590px,calc(100svh - 150px),calc((100vw - 40px) * 2.0634))}
  .design-controls .design-color-picker {position:relative;top:auto;margin-top:12px}
  .design-controls {grid-template-columns:minmax(0,1fr)}
+}
+
+@media(max-width:760px){
+ .footer-direct .footer-contact {flex-direction:row-reverse;align-items:center;justify-content:space-between;min-height:64px;padding:16px;gap:12px}
+ .footer-direct .footer-contact span {flex:1;text-align:left}
+ .footer-legal {display:flex;flex-direction:column;align-items:stretch;gap:16px;background:var(--secondary);border-radius:16px;padding:20px}
+ .footer-legal .footer-secondary-card {background:transparent;border-radius:0;padding:0}
+ .footer-legal .footer-documents a {padding:6px 0;min-height:40px}
+ .footer-legal .footer-credit {justify-content:flex-start;text-align:left}
 }

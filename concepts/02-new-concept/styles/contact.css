@@ -92,7 +92,7 @@
 @media (max-width: 480px) {
   .contact-alternative .contact-badge { padding: 20px; }
   .contact-badge-slot { top: 25px; }
-  .contact-alternative .contact-portrait { width: 76px; height: 76px; }
+
 }
 
 /* Attachment-group alternatives, scoped to the three comparison forks. */
@@ -112,3 +112,13 @@
 
 /* Contact comparison: keep the original form at its natural height. */
 .contact-alternative .contact-form { align-self: start; }
+
+@media (max-width: 760px) {
+  .contact-alternative .contact-portrait { width: 120px; height: 120px; }
+  .contact-alternative .contact-links { border-top: 0; padding-top: 0; }
+}
+
+@media (max-width: 760px) {
+  .contact-attachments--outline .contact-attachment-tile { width: 24px; height: 24px; flex: 0 0 24px; border-radius: 0; background: none; }
+  .contact-attachments--outline .contact-attachment-actions { border-top: 0; padding-top: 0; }
+}

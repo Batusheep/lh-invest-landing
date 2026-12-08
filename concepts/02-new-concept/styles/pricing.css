@@ -175,3 +175,16 @@
 .pricing-download p { margin-bottom: 0; }
 .pricing-download-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 @media(max-width:760px){.pricing-download-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pricing-download-actions .button{padding-inline:8px}}
+
+@media (max-width: 1050px) {
+  .pricing-desktop, .pricing-head .pricing-label { display: none; }
+}
+
+/* Keep card accordions independent from the desktop comparison layout. */
+@media (max-width: 1050px) {
+  .pricing-mobile .pricing-details { min-width: 0; }
+  .pricing-mobile .pricing-details summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 44px; padding: 12px 3px 4px 0; overflow-wrap: anywhere; }
+  .pricing-mobile .pricing-chevron { margin-right: 2px; }
+  .pricing-mobile .pricing-features { min-width: 0; }
+  .pricing-mobile .pricing-features li { padding-left: 0; }
+}
