@@ -41,7 +41,7 @@
  .mobile-pagination {display:flex;width:max-content;max-width:100%;margin:14px auto 0;padding:2px 5px;gap:0;border-radius:999px;background:var(--surface-muted);align-items:center}
  .mobile-pagination button {display:grid;place-items:center;width:16px;height:22px;border:0;background:transparent;padding:0}
  .mobile-pagination button::after {content:"";width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.45}
- .mobile-pagination button[aria-current=true]::after {background:var(--accent);opacity:1;width:10px;height:10px}
+ .mobile-pagination button[aria-current=true]::after {background:var(--accent);opacity:1}
  .mobile-logo-row {display:block;margin-top:12px}
  .mobile-logo-row .team-logo-track {animation-delay:-13s}
  .button:not(.button-compact) {width:100%}
