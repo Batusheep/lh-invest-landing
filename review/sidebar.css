@@ -1,0 +1,14 @@
+.review-launch { position: fixed; z-index: 19; right: max(24px, env(safe-area-inset-right)); bottom: calc(max(24px, env(safe-area-inset-bottom)) + 60px); display: grid; place-items: center; width: 48px; height: 48px; padding: 12px; border: 0; border-radius: 50%; background: #dc2626; color: #fff; cursor: pointer; box-shadow: 0 4px 20px rgb(23 25 30 / .18); transition: background .2s, transform .3s; }
+.review-launch svg { width: 24px; height: 24px; }
+@media (hover:hover) { .review-launch:hover { background: #b91c1c; transform: scale(1.05); } }
+.review-launch:active { background: #991b1b; transform: scale(.95); }
+.review-launch:focus-visible { outline: 2px solid #dc2626; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .review-launch { transition: none; transform: none !important; } }
+@media (max-width: 600px) { .review-launch { right: max(16px, env(safe-area-inset-right)); } }
+.review-panel { position: fixed; z-index: 10000; inset: 0 0 0 auto; width: min(440px,100%); background: #fff; color: #17191e; box-shadow: -12px 0 42px #17191e22; display: flex; flex-direction: column; }
+.review-panel[hidden] { display: none; }
+.review-panel > header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #dfe1e5; }
+.review-panel > header strong { font-size: 20px; font-weight: 500; }
+.review-panel > header button { font-size: 28px; line-height: 1; }
+.review-panel iframe { width: 100%; flex: 1; min-height: 0; border: 0; }
+@media(max-width:760px) { .review-launch { bottom: calc(var(--header-height,68px) + 84px + env(safe-area-inset-bottom)); } .mobile-menu-open .review-launch, .mobile-design-open .review-launch { visibility: hidden; } }

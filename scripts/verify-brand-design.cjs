@@ -116,16 +116,16 @@ async function main() {
   console.log('Captures:',out);
   for (const width of [1440,390]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height:1100,deviceScaleFactor:1,mobile:false});
-    await evaluate(`(()=>{const s=document.querySelector('#design'),p=s.querySelector('.design-color-picker');if(!p.hidden)s.querySelector('.design-picker-close').click();s.querySelector('.design-custom-color').click();const h=p.querySelector('#design-color-hex');h.value='#d149a3';h.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+    await evaluate(`(()=>{const s=document.querySelector('.design-controls'),p=s.querySelector('.design-color-picker');if(innerWidth<=760){document.querySelector('.design-stage').scrollIntoView({block:'center',behavior:'instant'});document.querySelector('.mobile-design-trigger button').click()}if(!p.hidden)s.querySelector('.design-picker-close').click();s.querySelector('.design-custom-color').click();const h=p.querySelector('#design-color-hex');h.value='#d149a3';h.dispatchEvent(new Event('input',{bubbles:true}));})()`);
     await sleep(100);
-    const rect=await evaluate(`(()=>{const s=document.querySelector('#design'),r=s.getBoundingClientRect(),p=s.querySelector('.design-color-picker').getBoundingClientRect();if(p.left<0||p.right>innerWidth)throw Error('Picker overflows');return {x:0,y:r.top+scrollY,width:innerWidth,height:r.height,scale:1}})()`);
+    const rect=await evaluate(`(()=>{const s=document.querySelector('#design'),r=s.getBoundingClientRect(),p=document.querySelector('.design-color-picker').getBoundingClientRect();if(p.left<0||p.right>innerWidth)throw Error('Picker overflows');return {x:0,y:r.top+scrollY,width:innerWidth,height:r.height,scale:1}})()`);
     const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:rect});
     fs.writeFileSync(path.join(out,'picker-'+width+'.png'),Buffer.from(shot.data,'base64'));
   }
   await evaluate("document.querySelector('#design-color-hex').focus()");
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
-  const focusRect=await evaluate(`(()=>{const s=document.querySelector('#design'),r=s.getBoundingClientRect();if(!s.querySelector('.design-color-picker').hidden||document.activeElement!==s.querySelector('[data-design-setting="radius"] button'))throw Error('Real Tab exit failed');return {x:0,y:r.top+scrollY,width:innerWidth,height:r.height,scale:1}})()`);
+  const focusRect=await evaluate(`(()=>{const s=document.querySelector('#design'),r=s.getBoundingClientRect();if(!document.querySelector('.design-color-picker').hidden||document.activeElement!==document.querySelector('[data-design-setting="radius"] button'))throw Error('Real Tab exit failed');return {x:0,y:r.top+scrollY,width:innerWidth,height:r.height,scale:1}})()`);
   const focusShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:focusRect});
   fs.writeFileSync(path.join(out,'focus-exit.png'),Buffer.from(focusShot.data,'base64'));
 }
