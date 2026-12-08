@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анимация кубка — Динамика</title>
+<style>
+@font-face{font-family:Golos;src:url('../../shared/fonts/golos-variable.ttf') format('truetype');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#fafbfc;color:#17191e;font:16px/1.6 Golos,Arial,sans-serif}main{max-width:1120px;margin:auto;padding:48px 24px}a{color:#1746b5}h1{font-size:32px;font-weight:500;letter-spacing:-.025em;margin:20px 0 8px}p{color:#585e68;margin:0 0 24px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stage{display:grid;place-items:center;min-height:380px;padding:24px;background:#f0f3f8;border-radius:16px}.stage img,.stage canvas{display:block;width:min(100%,320px);height:auto}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:20px}button{font:inherit;border:0;border-radius:8px;padding:10px 18px;background:#e6e9ee;color:#17191e;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #0052ff;outline-offset:4px}h2{font-size:20px;font-weight:500;margin:12px 0}label{display:flex;align-items:center;gap:8px}input{accent-color:#0052ff}@media(max-width:680px){.grid{grid-template-columns:1fr}.stage{min-height:300px}main{padding:24px 16px}}
+</style>
+</head>
+<body>
+<main>
+<a href="../02-new-concept/index.html">← К лендингу</a>
+<h1>Анимация кубка</h1>
+<p>Золотой кубок остаётся неподвижным. Свободная часть красной ленты колышется на ветру.</p>
+<div class="grid">
+<section><div class="stage"><img id="original" src="../02-new-concept/assets/brand/rating-runeta-trophy.png" alt="Оригинальный кубок"></div><h2>Исходник</h2></section>
+<section><div class="stage"><canvas id="motion" width="400" height="478" aria-label="Кубок с развевающейся лентой"></canvas></div><h2>Вариант 1 — волна</h2></section>
+</div>
+<div class="controls"><button id="toggle" type="button">Пауза</button><button id="restart" type="button">Сначала</button><label>Сила ветра <input id="strength" type="range" min="0" max="48" value="30"></label></div>
+<p id="status" role="status"></p>
+</main>
+<script src="trophy-source.js"></script>
+<script>
+const image=new Image(),canvas=document.querySelector('#motion'),ctx=canvas.getContext('2d');
+const toggle=document.querySelector('#toggle'),strength=document.querySelector('#strength'),restart=document.querySelector('#restart');
+const W=canvas.width,H=canvas.height;
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, elapsed=0,last=0,frame=0,ready=false;
+let base,ribbon,output;
+function setup(){
+ ctx.drawImage(image,0,0,W,H);
+ const original=ctx.getImageData(0,0,W,H);
+ base=new ImageData(new Uint8ClampedArray(original.data),W,H);
+ ribbon=new ImageData(W,H); output=new ImageData(W,H);
+ // Isolate only free red ribbon, leaving the red band on the trophy intact.
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const i=(y*W+x)*4,[r,g,b,a]=original.data.subarray(i,i+4);
+  if(x>W*.52 && y>H*.48 && a && r>g*1.35 && r>b*1.2){
+   ribbon.data.set(original.data.subarray(i,i+4),i);base.data.fill(0,i,i+4);
+  }
+ }
+ ready=true;render();schedule();
+}
+function render(){
+ if(!ready)return;
+ output.data.set(base.data);
+ const phase=elapsed/2200*2*Math.PI;
+ for(let x=Math.floor(W*.52);x<W;x++){
+  const u=Math.max(0,(x-W*.52)/(W*.48));
+  const dy=Number(strength.value)*Math.pow(u,1.5)*(-0.7 + 0.85*Math.sin(phase-u*4.5) + 0.22*Math.sin(2*phase-u*7));
+  for(let y=Math.floor(H*.25);y<H;y++){
+   const sy=y-dy,y0=Math.floor(sy),f=sy-y0;if(y0<0||y0>=H-1)continue;
+   const i=(y*W+x)*4,j=(y0*W+x)*4,k=j+W*4;
+   const a0=ribbon.data[j+3]*(1-f),a1=ribbon.data[k+3]*f,a=a0+a1;if(a<.1)continue;
+   const bg=output.data[i+3]/255,alpha=a/255,oa=alpha+bg*(1-alpha);
+   for(let c=0;c<3;c++)output.data[i+c]=((ribbon.data[j+c]*a0+ribbon.data[k+c]*a1)/255+output.data[i+c]*bg*(1-alpha))/oa;
+   output.data[i+3]=oa*255;
+  }
+ }
+ ctx.putImageData(output,0,0);
+}
+function tick(now){frame=0;if(!playing)return;if(last)elapsed+=Math.min(now-last,50);last=now;render();schedule()}
+function schedule(){if(ready&&playing&&!frame)frame=requestAnimationFrame(tick)}
+function update(){toggle.textContent=playing?'Пауза':'Продолжить';toggle.setAttribute('aria-pressed',String(!playing))}
+toggle.addEventListener('click',()=>{playing=!playing;last=0;if(!playing&&frame){cancelAnimationFrame(frame);frame=0}update();schedule()});
+restart.addEventListener('click',()=>{elapsed=0;last=0;render()});
+strength.addEventListener('input',render);
+image.addEventListener('load',setup,{once:true});
+image.addEventListener('error',()=>document.querySelector('#status').textContent='Не удалось загрузить изображение.');
+image.src=window.trophySource;
+update();
+</script>
+</body>
+</html>

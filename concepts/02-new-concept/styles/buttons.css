@@ -1,0 +1,60 @@
+/* Shared landing controls. Layout and special cards remain in section styles. */
+/* Hover/press motion: Uiverse.io by like_9276, MIT License, Copyright (c) like_9276 (LikeUI). */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 14px 22px; gap: 22px;
+  border: 0; border-radius: 8px; cursor: pointer;
+  text-align: center;
+}
+.button-primary {
+  --button-bg: var(--accent); --button-hover: var(--accent-hover); --button-active: var(--accent-active);
+  color: var(--on-accent);
+}
+.button-secondary, .button-icon-secondary {
+  --button-bg: var(--secondary); --button-hover: var(--secondary-hover); --button-active: var(--secondary-active);
+  color: var(--on-secondary);
+}
+.button-compact { min-height: 44px; padding: 12px 16px; }
+.header-cta.button-compact { min-height: 34px; padding: 8px 14px; }
+.button-with-icon { gap: 10px; padding: 12px 16px; }
+.button-with-icon svg, .button-with-icon img { width: 20px; height: 20px; flex: 0 0 20px; }
+.button-icon { display: inline-grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px; padding: 8px; border: 0; border-radius: 8px; }
+.button-icon svg { width: 20px; height: 20px; }
+.button-icon-ghost { --button-bg: transparent; --button-hover: var(--secondary-hover); --button-active: var(--secondary-active); color: var(--muted); }
+.design-picker-close.button-icon { width: 28px; height: 28px; padding: 4px; margin: -5px -5px -5px 0; }
+.agent-playback[hidden] { display: none; }
+.button, .button-icon, .menu-toggle {
+  background: var(--button-bg, transparent);
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,.05);
+  transition: transform .3s ease, box-shadow .3s ease, background .2s, color .2s;
+}
+.button:focus-visible, .button-icon:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+@media (hover: hover) {
+  :is(.button, .button-icon, .menu-toggle):not(:disabled):hover {
+    background: var(--button-hover, var(--secondary-hover)); transform: scale(1.05);
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,.25);
+  }
+}
+:is(.button, .button-icon, .menu-toggle):not(:disabled):active {
+  background: var(--button-active, var(--secondary-active)); transform: scale(.95);
+}
+:is(.button,.button-icon,.menu-toggle):disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.contact-submit:disabled { cursor: wait; }
+.design-options button {
+  min-height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px;
+  color: var(--muted); background: transparent; transition: background .2s, border-color .2s, transform .3s ease;
+}
+.design-options button[aria-pressed="true"] { background: var(--surface); border-color: #939cae; color: var(--ink); }
+@media (hover: hover) {
+  .design-options button:not(:disabled):hover { background: var(--secondary-hover); }
+  .design-swatches button:not(:disabled):hover { transform: scale(1.05); }
+}
+.design-options button:not(:disabled):active { background: var(--secondary-active); transform: scale(.95); }
+.design-swatches button { transition: transform .3s ease; }
+.design-swatches button:not(:disabled):active { transform: scale(.95); }
+.design-options button:disabled, .design-swatches button:disabled { opacity: .6; cursor: not-allowed; }
+@media (max-width: 480px) { .design-options button { min-height: 40px; padding-inline: 15px; } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.button,.button-icon,.menu-toggle,.design-options button,.design-swatches button) { transition: none; }
+  :is(.button,.button-icon,.menu-toggle,.design-options button,.design-swatches button):is(:hover,:active) { transform: none !important; }
+}

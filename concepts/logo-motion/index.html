@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Динамика — анимация логотипа</title>
+<style>
+@font-face{font-family:Golos;src:url('../../shared/fonts/golos-variable.ttf') format('truetype');font-weight:100 900;font-display:swap}body{font-family:Golos,Arial,sans-serif!important}
+*{box-sizing:border-box}body{margin:0;background:#fafbfc;color:#17191e;font:16px/1.6 Arial,sans-serif}main{max-width:1120px;margin:auto;padding:64px 28px}h1{font-size:32px;font-weight:500;line-height:1.2;margin:0 0 42px;letter-spacing:-.025em}.variants{display:grid;grid-template-columns:1fr 1fr;gap:48px}article+article{border-left:1px solid #dfe1e5;padding-left:48px}.stage{min-height:330px;display:grid;place-items:center;background:#f0f3f8;border-radius:16px}object{width:250px;height:250px;max-width:90%;pointer-events:none}h2{font-size:22px;line-height:1.3;font-weight:500;margin:26px 0 10px}p{color:#585e68;margin:0 0 18px;max-width:44ch}button,a{font:inherit}button{padding:9px 18px;border:0;border-radius:8px;background:#eceef1;color:#252930;cursor:pointer}button:hover{background:#e0e4ea}button:active{background:#d4d9e1}a{color:#1746b5;text-underline-offset:4px}button:focus-visible,a:focus-visible{outline:2px solid #0052ff;outline-offset:4px}.controls{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.footer{margin-top:40px;font-size:14px}::selection{background:#dce6ff;color:#17191e}@media(max-width:680px){main{padding:32px 20px}h1{font-size:28px;margin-bottom:28px}.variants{grid-template-columns:1fr;gap:42px}article+article{border:0;padding:0}.stage{min-height:280px}object{width:220px;height:220px}}
+</style>
+<style>
+html{scroll-behavior:smooth}h1{margin-bottom:16px}.intro{max-width:65ch;margin-bottom:24px}nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 40px;font-size:14px}nav a{text-decoration:none;padding:5px 0}nav a:hover{text-decoration:underline}.variants{row-gap:56px}article{scroll-margin-top:28px}article+article{border:0;padding:0}article:nth-child(even){border-left:1px solid #dfe1e5;padding-left:48px}h2 span{color:#585e68;margin-right:8px;font-variant-numeric:tabular-nums}article p{min-height:78px}article#concept-6{grid-column:1/-1;border-top:1px solid #dfe1e5;padding-top:40px;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start}article#concept-6 .stage{grid-row:1/4}article#concept-6 h2{margin-top:32px}article#concept-6 p{min-height:0}.stage{min-height:300px}object{width:230px;height:230px}@media(max-width:680px){nav{gap:8px 18px}article:nth-child(even){border:0;padding:0}article p{min-height:0}article#concept-6{display:block}article#concept-6 h2{margin-top:26px}.stage{min-height:270px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<main>
+<style>
+#concept-7{border-left:0;padding-left:0}#concept-8{border-left:1px solid #dfe1e5;padding-left:48px}@media(max-width:680px){#concept-8{border-left:0;padding-left:0}}
+</style>
+<h1>Перестановка модулей</h1>
+<p class="intro">Концепция 0 — исходная анимация. Концепции 1–6 — перестановка модулей. Новые 7 и 8 — вращающаяся диаграмма за неподвижной левой колонной.</p>
+<nav aria-label="Концепции"><a href="#concept-0">0 · Исходная</a><a href="#concept-1">1 · Эстафета</a><a href="#concept-2">2 · Орбита</a><a href="#concept-3">3 · Подстройка</a><a href="#concept-4">4 · Темп</a><a href="#concept-5">5 · Фиксация</a><a href="#concept-6">6 · Орбита + подстройка</a><a href="#concept-7">7 · Колесо целиком</a><a href="#concept-8">8 · По сегментам</a></nav>
+<div class="variants">
+<!-- concepts:start -->
+<article id="concept-0">
+<div class="stage"><object data="concept-0.svg" type="image/svg+xml" aria-label="Концепция 0: Исходная перестановка">Анимированный логотип</object></div>
+<h2><span>0</span> Исходная перестановка</h2><p>Текущий вариант без изменений: синхронный переход, изменение формы и сборка.</p>
+<div class="controls"><button type="button" data-action="pause" aria-pressed="false">Пауза</button><button type="button" data-action="restart">Сначала</button><a href="concept-0.svg" download>SVG</a></div>
+</article>
+<article id="concept-1">
+<div class="stage"><object data="concept-1.svg" type="image/svg+xml" aria-label="Концепция 1: Эстафета">Анимированный логотип</object></div>
+<h2><span>1</span> Эстафета</h2><p>Модули начинают движение по очереди. Небольшая задержка создаёт волну по кругу.</p>
+<div class="controls"><button type="button" data-action="pause" aria-pressed="false">Пауза</button><button type="button" data-action="restart">Сначала</button><a href="concept-1.svg" download>SVG</a></div>
+</article>
+<article id="concept-2">
+<div class="stage"><object data="concept-2.svg" type="image/svg+xml" aria-label="Концепция 2: Орбита">Анимированный логотип</object></div>
+<h2><span>2</span> Орбита</h2><p>Знак раскрывается, секции проходят по внешним дугам и собираются в новых позициях.</p>
+<div class="controls"><button type="button" data-action="pause" aria-pressed="false">Пауза</button><button type="button" data-action="restart">Сначала</button><a href="concept-2.svg" download>SVG</a></div>
+</article>
+<article id="concept-3">
+<div class="stage"><object data="concept-3.svg" type="image/svg+xml" aria-label="Концепция 3: Подстройка перед посадкой">Анимированный логотип</object></div>
+<h2><span>3</span> Подстройка перед посадкой</h2><p>В пути секция сохраняет свою форму. Контур меняется только при приближении к новой позиции.</p>
+<div class="controls"><button type="button" data-action="pause" aria-pressed="false">Пауза</button><button type="button" data-action="restart">Сначала</button><a href="concept-3.svg" download>SVG</a></div>
+</article>
+<article id="concept-4">
+<div class="stage"><object data="concept-4.svg" type="image/svg+xml" aria-label="Концепция 4: Разный темп">Анимированный логотип</object></div>
+<h2><span>4</span> Разный темп</h2><p>Медленный старт, две быстрые перестановки и замедленная финальная сборка.</p>
+<div class="controls"><button type="button" data-action="pause" aria-pressed="false">Пауза</button><button type="button" data-action="restart">Сначала</button><a href="concept-4.svg" download>SVG</a></div>
+</article>
+<article id="concept-5">
+<div class="stage"><object data="concept-5.svg" type="image/svg+xml" aria-label="Концепция 5: Фиксация">Анимированный логотип</object></div>
+<h2><span>5</span> Фиксация</h2><p>Модули останавливаются чуть раньше и коротким точным движением встают на место.</p>
+<div class="controls"><button type="button" data-action="pause" aria-pressed="false">Пауза</button><button type="button" data-action="restart">Сначала</button><a href="concept-5.svg" download>SVG</a></div>
+</article>
+<article id="concept-6">
+<div class="stage"><object data="concept-6.svg" type="image/svg+xml" aria-label="Концепция 6: Орбита + подстройка">Анимированный логотип</object></div>
+<h2><span>6</span> Орбита + подстройка</h2><p>Движение по внешним дугам с сохранением формы в полёте и преобразованием перед посадкой.</p>
+<div class="controls"><button type="button" data-action="pause" aria-pressed="false">Пауза</button><button type="button" data-action="restart">Сначала</button><a href="concept-6.svg" download>SVG</a></div>
+</article>
+<article id="concept-7">
+<div class="stage"><object data="concept-7.svg" type="image/svg+xml" aria-label="Концепция 7: Колесо — общий масштаб">Анимированный логотип</object></div>
+<h2><span>7</span> Колесо — общий масштаб</h2><p>Всё колесо уменьшается перед поворотом, прокручивается по часовой стрелке и возвращается к исходному размеру.</p>
+<div class="controls"><button type="button" data-action="pause" aria-pressed="false">Пауза</button><button type="button" data-action="restart">Сначала</button><a href="concept-7.svg" download>SVG</a></div>
+</article>
+<article id="concept-8">
+<div class="stage"><object data="concept-8.svg" type="image/svg+xml" aria-label="Концепция 8: Колесо — отдельные сегменты">Анимированный логотип</object></div>
+<h2><span>8</span> Колесо — отдельные сегменты</h2><p>Каждый сегмент с небольшой задержкой сжимается вокруг своего центра. Колесо поворачивается, сегменты по очереди встают на место.</p>
+<div class="controls"><button type="button" data-action="pause" aria-pressed="false">Пауза</button><button type="button" data-action="restart">Сначала</button><a href="concept-8.svg" download>SVG</a></div>
+</article>
+<!-- concepts:end -->
+</div>
+<p class="footer">Исходная подложка и пропорции знака сохранены. Каждый вариант — самостоятельный векторный файл.</p>
+</main>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('article').forEach(article=>{
+ const object=article.querySelector('object'),pause=article.querySelector('[data-action="pause"]');let visible=false,manual=false;
+ const root=()=>object.contentDocument?.documentElement;
+ function sync(){const svg=root();if(!svg)return;const stopped=manual||document.hidden||!visible||reduced.matches;stopped?svg.pauseAnimations():svg.unpauseAnimations();pause.disabled=reduced.matches;pause.textContent=manual?'Продолжить':'Пауза';pause.setAttribute('aria-pressed',String(manual));if(reduced.matches)svg.setCurrentTime(0);}
+ object.addEventListener('load',sync);pause.addEventListener('click',()=>{manual=!manual;sync()});
+ article.querySelector('[data-action="restart"]').addEventListener('click',()=>{root()?.setCurrentTime(0);manual=false;sync()});
+ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.15}).observe(object);
+ document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);
+});
+</script>
+</html>

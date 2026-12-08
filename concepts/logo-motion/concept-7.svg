@@ -1,0 +1,41 @@
+<svg preserveAspectRatio="xMidYMid meet" overflow="visible" style="display: block;" width="280" height="280" viewBox="55 55 170 170" role="img" aria-labelledby="title" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title id="title">Динамика — концепция 7: Колесо — общий масштаб</title><style>.still{display:none}@media(prefers-reduced-motion:reduce){.motion{display:none}.still{display:inline}}</style><g id="Frame 3">
+<g id="Rectangle 1" filter="url(#filter0_i_0_4)">
+<path d="M65 135C65 102.002 65 85.5025 75.2513 75.2513C85.5025 65 102.002 65 135 65H145C177.998 65 194.497 65 204.749 75.2513C215 85.5025 215 102.002 215 135V145C215 177.998 215 194.497 204.749 204.749C194.497 215 177.998 215 145 215H135C102.002 215 85.5025 215 75.2513 204.749C65 194.497 65 177.998 65 145V135Z" fill="url(#paint0_linear_0_4)"/>
+</g>
+<g id="Vector" filter="url(#filter1_d_0_4)">
+<g id="fixed-left" fill="white"><path d="M100 91H132.885V108.294C132.885 126.165 125.385 135.388 109.808 135.388H100V91Z"/><path d="M100 144.035H110.385C125.385 144.035 132.885 153.259 132.885 168.824V189H100V144.035Z"/></g><g class="motion" clip-path="url(#wheel-window)" fill="white"><g transform="translate(140.385 140)"><g><animateTransform attributeName="transform" type="scale" dur="10.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0.0000000;0.1666667;0.1962963;0.2851852;0.3185185;0.5000000;0.5296296;0.6185185;0.6518519;0.8333333;0.8629630;0.9518519;0.9851852;1.0000000" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1;.4 0 .2 1" values="1;1;0.82;0.82;1;1;0.82;0.82;1;1;0.82;0.82;1;1"/><g transform="translate(-140.385 -140)"><g id="chart-1" transform="rotate(0 140.385 140)"><path data-segment="1" d="M144.135 90.5269A49.615 49.615 0 0 1 189.8581 136.25L165.4915 136.25A25.385 25.385 0 0 0 144.135 114.8935Z"/><path data-segment="2" d="M189.8581 143.75A49.615 49.615 0 0 1 144.135 189.4731L144.135 165.1065A25.385 25.385 0 0 0 165.4915 143.75Z"/><animateTransform attributeName="transform" type="rotate" dur="10.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0.0000000;0.2037037;0.2870370;0.5370370;0.6203704;0.8703704;0.9537037;1.0000000" keySplines=".65 0 .15 1;.65 0 .15 1;.65 0 .15 1;.65 0 .15 1;.65 0 .15 1;.65 0 .15 1;.65 0 .15 1" values="0 140.385 140;0 140.385 140;180 140.385 140;180 140.385 140;180 140.385 140;180 140.385 140;360 140.385 140;360 140.385 140"/></g>
+<g id="chart-2" transform="rotate(-180 140.385 140)"><path data-segment="1" d="M144.135 90.5269A49.615 49.615 0 0 1 178.2054 107.8866L158.4924 122.209A25.385 25.385 0 0 0 144.135 114.8935Z"/><path data-segment="2" d="M182.6138 113.9543A49.615 49.615 0 0 1 172.4984 177.8204L158.176 158.1074A25.385 25.385 0 0 0 162.9008 128.2766Z"/><path data-segment="3" d="M166.4307 182.2288A49.615 49.615 0 0 1 144.135 189.4731L144.135 165.1065A25.385 25.385 0 0 0 152.1084 162.5158Z"/><animateTransform attributeName="transform" type="rotate" dur="10.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0.0000000;0.2037037;0.2870370;0.5370370;0.6203704;0.8703704;0.9537037;1.0000000" keySplines=".65 0 .15 1;.65 0 .15 1;.65 0 .15 1;.65 0 .15 1;.65 0 .15 1;.65 0 .15 1;.65 0 .15 1" values="-180 140.385 140;-180 140.385 140;0 140.385 140;0 140.385 140;180 140.385 140;180 140.385 140;180 140.385 140;180 140.385 140"/></g>
+<g id="chart-3" transform="rotate(-180 140.385 140)"><path data-segment="1" d="M144.135 90.5269A49.615 49.615 0 0 1 186.2779 121.1455L163.1039 128.6752A25.385 25.385 0 0 0 144.135 114.8935Z"/><path data-segment="2" d="M188.5955 128.2784A49.615 49.615 0 0 1 144.135 189.4731L144.135 165.1065A25.385 25.385 0 0 0 165.4215 135.8081Z"/><animateTransform attributeName="transform" type="rotate" dur="10.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0.0000000;0.2037037;0.2870370;0.5370370;0.6203704;0.8703704;0.9537037;1.0000000" keySplines=".65 0 .15 1;.65 0 .15 1;.65 0 .15 1;.65 0 .15 1;.65 0 .15 1;.65 0 .15 1;.65 0 .15 1" values="-180 140.385 140;-180 140.385 140;-180 140.385 140;-180 140.385 140;0 140.385 140;0 140.385 140;180 140.385 140;180 140.385 140"/></g></g></g></g></g><g class="still" fill="white"><path d="M140.385 91C167.5 91 187.115 109.447 190 135.388H165.769C163.462 122.129 153.654 114.635 140.385 114.635V91Z"/><path d="M140.385 189V164.788C153.654 164.788 163.462 157.294 165.769 144.035H190C187.115 170.553 167.5 189 140.385 189Z"/></g>
+</g>
+</g>
+<defs><clipPath id="wheel-window"><rect x="140.385" y="80" width="65" height="120"/></clipPath>
+<filter id="filter0_i_0_4" x="65" y="63" width="150" height="152" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="2" operator="erode" in="SourceAlpha" result="effect1_innerShadow_0_4"/>
+<feOffset dy="-2"/>
+<feGaussianBlur stdDeviation="6"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_4"/>
+</filter>
+<filter id="filter1_d_0_4" x="75" y="75" width="130" height="130" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="1.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0392157 0 0 0 0 0.219608 0 0 0 0 0.898039 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_4" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_4" x1="65" y1="65" x2="215" y2="215" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4698FF"/>
+<stop offset="0.25" stop-color="#1466FF"/>
+<stop offset="0.5" stop-color="#0048F5"/>
+<stop offset="1" stop-color="#003EEB"/>
+</linearGradient>
+</defs>
+</svg>

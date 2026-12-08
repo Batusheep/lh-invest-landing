@@ -1,0 +1,295 @@
+/* Eight fragments on desktop, three on mobile; all interface content is DOM. */
+.hero { position: relative; isolation: isolate; overflow: clip; }
+.hero-copy { position: relative; z-index: 2; }
+.hero-composition { width: min(1280px, 100%); margin: 64px auto 0; }
+.hero-scene {
+  --hero-card-height: 218px;
+  --hero-title-size: 13px;
+  --hero-body-size: 11px;
+  --hero-meta-size: 10px;
+  position: relative; isolation: isolate; display: grid; overflow: hidden;
+  grid-template-columns: repeat(2, minmax(0, 21fr)) minmax(0, 16fr) repeat(2, minmax(0, 21fr));
+  grid-template-rows: repeat(2, 250px); border-radius: 16px;
+}
+.hero-scene.is-launching { overflow: visible; }
+/* Keep the layout guides in the DOM without painting canvas boundaries. */
+.hero-scene::after { content: none; }
+.hero-scene.is-launching::after { opacity: 0; }
+.hero-scene:not(.is-launching) .hero-outline-border { opacity: 0 !important; }
+/* Keep a clean perimeter; fade only the dots, never the canvas or widgets. */
+.hero-scene-surface { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background-color: #f0f3f8; }
+.hero-scene-surface::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background-image: radial-gradient(circle, #bbc7d8 .8px, transparent 1px);
+  background-size: 20px 20px; background-position: 10px 10px;
+  mask-image: linear-gradient(to right, transparent 8px, #000 24px, #000 calc(100% - 24px), transparent calc(100% - 8px)), linear-gradient(to bottom, transparent 8px, #000 24px, #000 calc(100% - 24px), transparent calc(100% - 8px));
+  mask-composite: intersect;
+}
+.hero-outline { visibility: hidden; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-outline rect, .hero-outline path { stroke: #ccd5e4; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hero-outline-border { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.hero-slot { position: relative; min-width: 0; display: flex; align-items: center; padding: 16px; }
+.hero-slot--profile { grid-column: 1; grid-row: 1; }
+.hero-slot--catalog { grid-column: 2; grid-row: 1; }
+.hero-slot--operations { grid-column: 1; grid-row: 2; }
+.hero-slot--withdraw { grid-column: 2; grid-row: 2; }
+.hero-slot--documents { grid-column: 4; grid-row: 1; }
+.hero-slot--audit { grid-column: 4; grid-row: 2; }
+.hero-slot--integrations { grid-column: 5; grid-row: 1; }
+.hero-slot--switcher { grid-column: 5; grid-row: 2; }
+.hero-fragment { --hero-card-inset: 14px; --hero-connection-space: 46px; position: relative; width: 100%; height: var(--hero-card-height); border-radius: 10px; overflow: hidden; container-type: inline-size; }
+.hero-fragment .ui-illustration { height: 100%; padding: 0; background: transparent; font-size: var(--hero-body-size); line-height: 1.4; }
+.hero-fragment .ui-panel, .hero-fragment .ui-offers, .hero-fragment .ui-offer { height: 100%; }
+.hero-fragment .ui-panel, .hero-fragment .ui-offer { padding: 14px; justify-content: space-between; }
+.hero-fragment .ui-title { font-size: var(--hero-title-size); font-weight: 600; line-height: 1.4; margin-bottom: 8px; }
+.hero-fragment .ui-meta { font-size: var(--hero-meta-size); }
+.hero-fragment .ui-label { font-size: var(--hero-meta-size); }
+.hero-fragment .ui-profile-row { grid-template-columns: 35px minmax(0, 1fr); gap: 8px; }
+.hero-fragment .ui-illustration--profile .ui-panel { gap: 6px; }
+.hero-fragment .ui-illustration--profile .ui-title { margin-bottom: 0; }
+.hero-fragment .ui-illustration--profile .ui-field > .ui-meta { display: none; }
+.hero-fragment .ui-illustration--profile .ui-option { padding: 4px 8px; font-size: var(--hero-body-size); }
+.hero-fragment .ui-input { font-size: var(--hero-body-size); padding: 8px; }
+.hero-fragment .ui-form-actions { font-size: var(--hero-body-size); }
+.hero-fragment .ui-offer-name { font-size: var(--hero-title-size); font-weight: 600; line-height: 1.4; }
+.hero-fragment .ui-offer-heading { gap: 6px; }
+.hero-fragment .ui-offer-issuer { margin-top: 5px; }
+.hero-fragment .ui-offer-metrics { flex: 1; grid-template-columns: minmax(0, 1fr); align-content: stretch; margin: 8px 0; padding: 0; gap: 0; }
+.hero-fragment .ui-offer-metrics > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 0; }
+.hero-fragment .ui-offer-metrics > div + div { border-top: 1px solid var(--ui-line); }
+.hero-fragment .ui-offer-metrics strong { margin-top: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.hero-fragment .ui-funding-group { width: 100%; }
+.hero-fragment .ui-progress { height: 5px; margin-top: 0; overflow: hidden; border-radius: 999px; background: #e2e8f2; }
+.hero-fragment .ui-progress-fill { display: block; width: 30%; height: 100%; border-radius: inherit; background: var(--accent); }
+.hero-fragment .ui-funding { font-size: var(--hero-meta-size); }
+.hero-fragment .ui-balance { padding-bottom: 12px; }
+.hero-fragment .ui-balance strong { font-size: 23px; font-variant-numeric: tabular-nums; }
+.hero-fragment .ui-action { font-size: var(--hero-meta-size); }
+.hero-fragment .ui-operation { flex: 1; padding-block: 6px; font-size: var(--hero-body-size); gap: 8px; }
+.hero-fragment .ui-positive { color: var(--accent); }
+.hero-fragment .ui-document { flex: 1; padding-block: 6px; gap: 7px; }
+.hero-fragment .ui-document-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: var(--hero-body-size); font-weight: 500; }
+.hero-fragment .ui-document-name .ui-detail-text { display: block; max-height: 2.7em; overflow: hidden; }
+.hero-fragment .ui-document-id { display: none; }
+.hero-fragment .ui-document .ui-meta { font-size: var(--hero-meta-size); }
+.hero-fragment .ui-file { flex-basis: 24px; height: 30px; }
+.hero-fragment .ui-download { padding: 0; }
+.hero-fragment .ui-document .ui-meta { display: none; }
+.hero-fragment .ui-log { flex: 1; grid-template-columns: 30px minmax(0, 1fr) 12px; align-items: center; gap: 6px; padding-block: 5px; }
+.hero-fragment .ui-log--heading { display: none; }
+.hero-fragment .ui-log-actor { display: none; }
+.hero-fragment .ui-integration { flex: 1; padding-block: 5px; gap: 8px; }
+.hero-fragment .ui-service-name { font-size: var(--hero-body-size); }
+.hero-fragment .ui-integration .ui-meta { display: block; }
+.hero-fragment .ui-toggle { flex-basis: 24px; height: 14px; }
+.hero-fragment .ui-toggle::after { width: 8px; height: 8px; }
+.hero-fragment .ui-toggle.is-on::after { left: 13px; }
+.hero-fragment .ui-illustration--withdraw .ui-panel { gap: 8px; }
+.hero-fragment .ui-illustration--withdraw .ui-field { gap: 5px; }
+.hero-fragment .ui-withdraw-amount { display: flex; justify-content: space-between; align-items: center; height: 30px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.hero-fragment .ui-withdraw-hint { font-size: var(--hero-meta-size); text-align: left; }
+.hero-fragment .ui-bank { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px; border: 1px solid var(--ui-line); border-radius: 6px; font-size: var(--hero-body-size); }
+.hero-fragment .ui-bank .ui-meta { margin-top: 2px; font-size: var(--hero-meta-size); }
+.hero-fragment .ui-bank svg { color: var(--accent); width: 16px; height: 16px; }
+.hero-fragment .ui-switch-profile { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-block: 9px; }
+.hero-fragment .ui-switch-profile + .ui-switch-profile { border-top: 1px solid var(--ui-line); }
+.hero-fragment .ui-switch-profile strong { font-size: var(--hero-body-size); line-height: 1.4; font-weight: 500; }
+.hero-fragment .ui-switch-profile .ui-meta { margin-top: 4px; font-size: var(--hero-meta-size); }
+.hero-fragment .ui-switch-profile svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--accent); }
+.hero-fragment .ui-switch-action { display: flex; gap: 6px; align-items: center; border-top: 1px solid var(--ui-line); padding-top: 9px; margin-top: 0; font-size: var(--hero-body-size); }
+.hero-fragment .ui-switch-action svg { width: 14px; height: 14px; }
+.hero-fragment .ui-illustration--switcher .ui-panel { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
+.hero-fragment .ui-illustration--switcher .ui-title { margin-bottom: 0; }
+.hero-fragment .ui-switch-profiles { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.hero-fragment .ui-switch-profiles .ui-switch-profile { flex: none; padding-block: 4px; }
+.hero-fragment .ui-switch-profiles > .ui-switch-action { min-height: 0; padding: 4px 0; margin: 0; font-weight: 500; line-height: 1.4; }
+.hero-core { display: grid; place-items: center; grid-column: 3; grid-row: 1 / 3; padding: 24px; }
+.hero-core-tile {
+  position: relative; width: 100%; max-width: 144px; aspect-ratio: 1;
+}
+/* Preserve the Figma SVG's 280px artboard and transparent padding.
+   Its painted 150px mark occupies the same visual slot as before. */
+.hero-core-tile img { position: absolute; display: block; max-width: none; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.96); }
+@media (min-width: 761px) {
+  .hero-fragment .ui-illustration--profile .ui-form-actions { display: none; }
+  .hero-fragment .ui-illustration--operations .ui-action { display: none; }
+}
+/* main.js prepares the same text wrappers as those used by the second section.
+   Hero state is driven by time on every input type, rather than by card hover. */
+.hero-scene .is-wireframe-ready { filter: none; }
+.hero-scene .ui-detail-value { opacity: 1; filter: none; transition: opacity 800ms ease-out, filter 800ms ease-out; }
+.hero-scene .ui-detail-text::after {
+  content: ''; position: absolute; inset: auto 0; top: 50%; height: .55em;
+  transform: translateY(-50%); border: 1px solid transparent; border-radius: 2px;
+  background: #dce1e7; opacity: 0; transition: opacity 600ms ease-out, background-color 600ms ease-out, border-color 600ms ease-out;
+}
+.hero-scene .is-wireframe-ready svg { opacity: 1; }
+.hero-scene .ui-option.is-selected, .hero-scene .ui-action, .hero-scene .ui-badge { opacity: 1; }
+.hero-fragment .ui-panel, .hero-fragment .ui-offer { transition: background-color 600ms ease-out, border-color 600ms ease-out; }
+.hero-slot:is([data-phase="wireframe"], [data-phase="skeleton"]) .ui-detail-value { opacity: 0; filter: blur(1.5px); transition-duration: 400ms; }
+.hero-slot:is([data-phase="wireframe"], [data-phase="skeleton"]) .ui-detail-text::after { opacity: 1; }
+.hero-slot[data-phase="wireframe"] .ui-detail-text::after { background: transparent; border-color: #bac3cf; }
+/* Reserve two complete lines before typing starts, independent of glyph count. */
+.hero-connection-heading {
+  position: absolute; z-index: 1; inset: var(--hero-card-inset) var(--hero-card-inset) auto;
+  height: var(--hero-connection-space); margin: 0; pointer-events: none;
+  color: var(--ink); font-size: clamp(10px, 5.6cqi, var(--hero-title-size)); font-weight: 600; line-height: 1.35;
+  opacity: 0; translate: 0 -4px; filter: blur(3px);
+  transition: opacity 180ms ease-out, translate 220ms ease-out, filter 180ms ease-out;
+}
+.hero-connection-line { display: block; white-space: pre; }
+.hero-slot:is([data-phase="wireframe"], [data-phase="skeleton"]) .hero-connection-heading { opacity: 1; translate: 0 0; filter: blur(0); }
+.hero-slot:is([data-phase="wireframe"], [data-phase="skeleton"]) :is(.ui-panel, .ui-offer) {
+  padding-top: calc(var(--hero-card-inset) + var(--hero-connection-space));
+}
+.hero-slot:is([data-phase="wireframe"], [data-phase="skeleton"]) :is(.ui-title, .ui-offer-heading) { display: none; }
+/* The old label leaves first; the real UI heading follows, with no text replacement. */
+.hero-slot[data-trigger="manual"][data-phase="detail"] :is(.ui-title, .ui-offer-heading, .ui-balance) {
+  animation: hero-ready-title 360ms cubic-bezier(.16, 1, .3, 1) 100ms both;
+}
+@keyframes hero-ready-title {
+  from { opacity: 0; translate: 0 4px; filter: blur(3px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+.hero-slot[data-phase="wireframe"] :is(.ui-panel, .ui-offer) { background: transparent; border-color: var(--ui-line); border-style: solid; }
+.hero-slot:is([data-phase="wireframe"], [data-phase="skeleton"]) :is(.ui-option, .ui-action, .ui-badge) { color: #74849c; background: #e7edf5; border-color: #c8d4e5; }
+.hero-slot[data-phase="wireframe"] .ui-progress { background: #c3d0e3; }
+.hero-slot:is([data-phase="wireframe"], [data-phase="skeleton"]) .ui-progress-fill { background: #aab8ca; }
+.hero-fragment::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .8) 49%, transparent 68%);
+  background-size: 250% 100%; background-position: 130% 0;
+}
+.hero-slot[data-phase="skeleton"] .hero-fragment::after { animation: hero-sweep 1300ms ease-out both; }
+@keyframes hero-sweep { 0% { opacity: 0; background-position: 130% 0; } 12%, 85% { opacity: 1; } 100% { opacity: 0; background-position: -30% 0; } }
+.hero-status {
+  position: absolute; left: calc(50% - 18px); top: calc(50% - 18px); z-index: 2; width: 36px; height: 36px;
+  display: grid; place-items: center; border: 2px solid #f0f3f8; border-radius: 50%;
+  background: var(--accent); color: #fff; opacity: 0; transform: scale(.8);
+  transition: opacity 500ms ease-out, transform 700ms cubic-bezier(.16, 1, .3, 1);
+  pointer-events: none;
+}
+.hero-status svg { display: block; width: 18px; height: 18px; }
+.hero-status:not([data-state="idle"]) { opacity: 1; transform: scale(1); }
+.hero-scene:not(.is-running) .hero-fragment::after { animation-play-state: paused; }
+@media (min-width: 1700px) { .hero-composition { margin-top: 76px; } }
+@media (max-width: 1280px) and (min-width: 761px) {
+  .hero-fragment { --hero-card-inset: 10px; }
+  .hero-scene { --hero-card-height: 260px; grid-template-rows: repeat(2, 292px); }
+  .hero-slot { padding: 10px; }
+  .hero-core { padding: 12px; }
+  .hero-core-tile img { transform: translate(-50%, -50%) scale(.6); }
+  .hero-fragment .ui-panel, .hero-fragment .ui-offer { padding: 10px; }
+  .hero-fragment .ui-offer-heading { flex-wrap: wrap; }
+  .hero-fragment .ui-offer-heading > div { flex-basis: 100%; }
+  .hero-fragment .ui-offer-issuer { display: none; }
+  .hero-fragment .ui-offer-metrics { grid-template-columns: minmax(0, 1fr); margin: 8px 0; }
+  .hero-fragment .ui-profile-row { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .hero-fragment .ui-illustration--profile .ui-panel { gap: 8px; }
+  .hero-fragment .ui-illustration--operations .ui-operation:last-child,
+  .hero-fragment .ui-log:last-child { display: none; }
+  .hero-fragment .ui-balance strong { font-size: 20px; }
+  .hero-fragment .ui-operation { grid-template-columns: 1fr; gap: 3px; }
+  .hero-fragment .ui-document { gap: 6px; padding-block: 8px; }
+  .hero-fragment .ui-document-name { font-size: var(--hero-body-size); }
+  .hero-fragment .ui-file { display: none; }
+  .hero-fragment .ui-download { display: none; }
+  .hero-fragment .ui-log { grid-template-columns: 1fr; gap: 3px; }
+  .hero-fragment .ui-row-menu { display: none; }
+  .hero-fragment .ui-service-name { font-size: var(--hero-body-size); }
+  .hero-fragment .ui-integration { flex-wrap: nowrap; }
+  .hero-fragment .ui-options { max-width: 100%; flex-wrap: wrap; }
+  .hero-fragment .ui-illustration--profile .ui-option { font-size: var(--hero-body-size); padding: 3px 6px; }
+  .hero-fragment .ui-switch-profile { align-items: start; }
+  .hero-fragment .ui-switch-profile strong, .hero-fragment .ui-switch-action { font-size: var(--hero-body-size); }
+}
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .hero-core-tile img { transform: translate(-50%, -50%) scale(.8); }
+}
+@media (max-width: 760px) {
+  .hero-fragment { --hero-card-inset: 16px; --hero-connection-space: 50px; }
+  .hero-composition { margin-top: 44px; }
+  .hero-scene { --hero-card-height: 300px; --hero-title-size: 14px; --hero-body-size: 12px; --hero-meta-size: 11px; display: flex; flex-direction: column; overflow: hidden; }
+  .hero-outline, .hero-slot--desktop { display: none; }
+  .hero-core { order: -1; min-height: 146px; padding: 24px; }
+  .hero-core-tile { width: 96px; }
+  .hero-core-tile img { transform: translate(-50%, -50%) scale(.64); }
+  .hero-slot { padding: 20px; }
+  .hero-fragment .ui-illustration--profile .ui-panel { gap: 14px; }
+  .hero-fragment .ui-panel, .hero-fragment .ui-offer { padding: 16px; }
+  .hero-fragment .ui-profile-row { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
+  .hero-fragment .ui-illustration--profile .ui-option { font-size: var(--hero-body-size); padding: 4px 8px; }
+  
+  
+  .hero-fragment .ui-offer-metrics strong { font-size: 15px; }
+  .hero-fragment .ui-balance strong { font-size: 24px; }
+  .hero-fragment .ui-meta { font-size: var(--hero-meta-size); }
+  .hero-fragment .ui-operation { font-size: var(--hero-body-size); }
+}
+@media (min-width: 761px) and (max-width: 850px) {
+  .hero-fragment .ui-illustration--profile .ui-field { display: none; }
+}
+@media (max-width: 370px) {
+  .hero-fragment { --hero-card-inset: 12px; }
+  .hero-slot { padding: 14px; }
+  .hero-fragment .ui-panel, .hero-fragment .ui-offer { padding: 12px; }
+  .hero-fragment .ui-profile-row { grid-template-columns: 1fr; gap: 6px; }
+  .hero-fragment .ui-illustration--profile .ui-panel { gap: 10px; }
+  .hero-fragment .ui-balance { align-items: start; flex-direction: column; }
+  .hero-fragment .ui-offer-metrics strong { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene *, .hero-scene *::before, .hero-scene *::after { animation: none !important; transition: none !important; }
+}
+
+/* From Uiverse.io by mrhyddenn - https://uiverse.io/mrhyddenn/black-bullfrog-16
+MIT License, Copyright (c) mrhyddenn */
+.hero-status { overflow: hidden; background: var(--surface); color: #69717d; transition: opacity 500ms ease-out, transform 700ms cubic-bezier(.16,1,.3,1), background 800ms ease, color 800ms ease; }
+.hero-status svg { width: 20px; height: 20px; flex-shrink: 0; stroke-width: 1.776; stroke-linecap: round; stroke-linejoin: round; }
+.hero-status[data-state="loading"] svg path { animation: hero-blade-fade 1s linear infinite; animation-delay: var(--blade-delay); opacity: 0; }
+.hero-status[data-state="morphing"], .hero-status[data-state="done"] { background: var(--accent); color: white; }
+.hero-scene:not(.is-running) .hero-status svg path { animation-play-state: paused; }
+@keyframes hero-blade-fade { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-status svg path { animation: none !important; } }
+
+/* Card activation is enabled only after assembly; scale is separate from intro transforms. */
+.hero-scene.is-interactive .hero-slot { cursor: pointer; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.hero-slot:focus-visible { outline: none; }
+.hero-slot:focus-visible .hero-fragment { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hero-slot[aria-disabled="true"] { cursor: default; }
+
+.hero-scene.is-interactive .hero-core-tile { cursor: pointer; user-select: none; touch-action: manipulation; }
+.hero-core:focus-visible { outline: none; }
+.hero-core-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 24px; }
+.hero-slot:is([data-phase="wireframe"], [data-phase="skeleton"]) .ui-bank { border-color: var(--ui-line); }
+.hero-slot:is([data-phase="wireframe"], [data-phase="skeleton"]) .ui-bank svg { color: var(--ui-muted); }
+
+/* The whole grid cell is the hit area; elevation belongs to its card. */
+.hero-scene.is-interactive .hero-fragment {
+  transition: box-shadow 220ms ease, translate 220ms cubic-bezier(.16,1,.3,1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-scene.is-interactive .hero-slot:hover .hero-fragment {
+    box-shadow: 0 8px 18px -6px rgb(23 25 30 / .22);
+    translate: 0 -3px;
+  }
+}
+.hero-scene.is-interactive .hero-slot:focus-visible .hero-fragment {
+  box-shadow: 0 8px 18px -6px rgb(23 25 30 / .22);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene.is-interactive .hero-fragment { transition: none; }
+  .hero-scene.is-interactive .hero-slot:hover .hero-fragment { translate: none; }
+}
+
+/* Falling cards sit above the hero copy so their glass can refract its content. */
+.hero-composition { position: relative; z-index: 3; }
+.hero-scene.is-launching .hero-slot { pointer-events: none; }
+.hero-scene.is-launching .hero-fragment { box-shadow: 0 14px 32px -14px rgb(23 25 30 / .18); }
+
+.hero-core-tile { border-radius: 24px; }
+.hero-core-tile img { pointer-events: none; transition: filter 220ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .hero-scene.is-interactive .hero-core-tile:hover img { filter: drop-shadow(0 10px 12px rgb(0 82 255 / .28)); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-core-tile img { transition: none; } }

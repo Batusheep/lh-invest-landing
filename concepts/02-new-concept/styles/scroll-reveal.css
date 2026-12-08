@@ -1,0 +1,17 @@
+/* Content is visible by default; only the initialized controller arms entrances. */
+.scroll-reveal-pending {
+  opacity: 0;
+  translate: 0 20px;
+}
+
+@media (max-width: 760px) {
+  .scroll-reveal-pending { translate: 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-pending { opacity: 1; translate: none; }
+}
+
+@media print {
+  .scroll-reveal-pending { opacity: 1; translate: none; }
+}

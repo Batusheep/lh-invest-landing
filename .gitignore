@@ -1,0 +1,19 @@
+node_modules/
+.npm-cache/
+.impeccable/
+dist/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+archives/
+*.zip
+
+# Internal platform prototype and extracted source screens
+/shared/references/box-prototype.html
+/shared/platform-screens/source/
+
+/shared/references/

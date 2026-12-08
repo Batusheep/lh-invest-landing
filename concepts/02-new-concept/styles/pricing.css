@@ -1,0 +1,83 @@
+.pricing { padding: 72px 32px 112px; }
+.pricing-inner { width: min(1280px, 100%); margin: 0 auto; }
+.pricing-heading { width: 100%; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.pricing-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  padding: 42px 32px 36px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+/* A small light source at the rim casts a bounded wash down the card. */
+.pricing-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 180px 220px at 64px 0, rgb(0 82 255 / .10), transparent 100%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.pricing-card-accent { border-color: #b6c8f5; }
+.pricing-card-accent::before { background: radial-gradient(ellipse 260px 300px at 64px 0, rgb(0 82 255 / .16), transparent 100%); opacity: 0; }
+.pricing-light {
+  position: absolute;
+  top: 0;
+  left: 32px;
+  width: 64px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: #b6bcc6;
+  transition: background-color .35s ease;
+  pointer-events: none;
+}
+.pricing-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  filter: blur(9px);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.pricing-overview { min-height: 0; }
+.pricing-card h3 { margin: 0 0 24px; }
+.pricing-price { display: flex; align-items: baseline; gap: 5px; margin: 0 0 20px; white-space: nowrap; }
+.pricing-price strong { font-variant-numeric: lining-nums; }
+.pricing-price span:first-child { color: var(--muted); }
+.pricing-description { margin: 0; color: var(--muted); }
+.pricing-action { width: 100%; margin-top: 24px; }
+.pricing-features { display: grid; gap: 16px; padding: 24px 0 0; margin: 24px 0 0; border-top: 1px solid var(--line); list-style: none; }
+.pricing-features li { position: relative; padding-left: 26px; }
+.pricing-features li::before { content: ""; position: absolute; left: 0; top: calc((1lh - 16px) / 2); width: 16px; height: 16px; background: var(--accent); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (hover: hover) {
+  .pricing-card:hover::before { opacity: 1; }
+  .pricing-card:hover .pricing-light { background-color: var(--accent); }
+  .pricing-card:hover .pricing-light::after { opacity: .65; }
+}
+@media (min-width: 761px) {
+  .pricing-grid { row-gap: 0; }
+  .pricing-card { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  .pricing-features { align-self: start; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .pricing { padding-inline: 24px; }
+  .pricing-grid { gap: 12px; }
+  .pricing-card { padding: 36px 20px 28px; }
+  .pricing-light { left: 20px; }
+  .pricing-price { gap: 5px; }
+}
+@media (max-width: 760px) {
+  .pricing { padding: 48px 20px 64px; }
+  .pricing-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .pricing-card { padding: 36px 24px 32px; }
+  .pricing-light { left: 24px; }
+  .pricing-overview { min-height: 0; }
+  .pricing-card h3 { margin-bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .pricing-card::before, .pricing-light, .pricing-light::after { transition: none; } }

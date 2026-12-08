@@ -1,0 +1,197 @@
+/* Landing typography. Interface illustrations retain their own font and metrics. */
+@font-face {
+  font-family: "Golos";
+  src: url("../../../shared/fonts/golos.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Golos Wave";
+  src: url("../../../shared/fonts/golos-variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root {
+  --type-h1: clamp(44px, 4.6vw, 66px);
+  --type-h1-leading: 1.08;
+  --type-h2: clamp(32px, 3.1vw, 44px);
+  --type-h3: 24px;
+  --type-lead: 17px;
+  --type-body: 15px;
+  --type-caption: 12px;
+  --type-checkbox: 15px;
+  --type-checkbox-leading: 24px;
+  --type-button: 14px;
+  --type-label: 16px;
+  --type-price: clamp(30px, 2.8vw, 40px);
+  --type-price-unit: 20px;
+}
+@media (max-width: 760px) {
+  :root {
+    --type-h1: clamp(35px, 8.6vw, 52px);
+    --type-h1-leading: 1.12;
+    --type-h3: 22px;
+    --type-lead: 15px;
+    --type-price: clamp(26px, 3.2vw, 34px);
+    --type-price-unit: 17px;
+  }
+}
+@media (max-width: 480px) {
+  :root { --type-price: clamp(32px, 8vw, 40px); }
+}
+body { font-family: "Golos Wave", "Golos", Arial, sans-serif; }
+
+/* Preserve original static font in illustrations, including animated UI. */
+.hero-scene, .feature-image, .practice-ui, .agent-panel {
+  font-family: "Golos", Arial, sans-serif;
+}
+
+h1 {
+  font-size: var(--type-h1);
+  font-weight: 400;
+  line-height: var(--type-h1-leading);
+  letter-spacing: -.035em;
+}
+
+.hero h1 { font-size: calc(var(--type-h1) * .92); }
+
+.capabilities-heading h2,
+.projects-heading h2,
+.team-heading h2,
+.team-proof-focus h2,
+.implementation-copy h2,
+.brand-design h2,
+.contact h2 {
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.contact-alternative .contact-signature strong,
+.feature-copy h3,
+.project-copy h3,
+.team-benefit h3,
+.team-reversed .team-benefit h3,
+.team-combined h3,
+.team-reversed .team-combined h2,
+.implementation-step h3,
+.benefit-card h3,
+.pricing-card h3,
+.faq-heading h2,
+.faq-item summary,
+.team-focus-platforms > p {
+  font-size: var(--type-h3);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+.hero-copy p,
+.capabilities-heading p,
+.projects-heading > p,
+.team-heading > p,
+.team-combined p,
+.implementation-intro,
+.brand-design-copy > p,
+.contact-message {
+  font-size: var(--type-lead);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+
+.contact-alternative .contact-signature span,
+.feature-copy p,
+.project-copy > p,
+.team-benefit p,
+.implementation-step p,
+.benefit-card p,
+.pricing-description,
+.pricing-features li,
+.faq-answer p,
+.team-work-list,
+.team-focus-agency p,
+.team-stats dt,
+.team-stats > div:nth-child(3) dt,
+.team-stats > div.team-accreditations dt,
+.contact-field input,
+.contact-field textarea,
+.contact-rules,
+.contact-status {
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: normal;
+}
+
+.project-tags li,
+.implementation-note,
+.section-placeholder p,
+.contact-hint,
+.contact-file-list li,
+.contact-error,
+.design-controls legend,
+.design-hue-label,
+.design-color-code label,
+.design-color-error,
+.contact-signature span {
+  font-size: var(--type-caption);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+/* Shared checkbox label typography. */
+.checkbox-label,
+.contact-consent {
+  font-size: var(--type-checkbox);
+  font-weight: 400;
+  line-height: var(--type-checkbox-leading);
+  letter-spacing: normal;
+}
+
+.button,
+.project-actions .button,
+.header-cta,
+.main-nav a,
+.contact-upload,
+.design-options button,
+.contact-field label {
+  font-size: var(--type-button);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+
+.contact-signature strong,
+.contact-rules strong,
+.design-picker-heading h3 {
+  font-size: var(--type-label);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.pricing-price strong {
+  font-size: var(--type-price);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+
+.pricing-price span {
+  font-size: var(--type-price-unit);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.pricing-price span:first-child {
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: normal;
+}

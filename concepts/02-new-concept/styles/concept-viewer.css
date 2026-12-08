@@ -1,0 +1,40 @@
+.concept-viewer {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 20;
+  width: min(320px, calc(100vw - 32px));
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.concept-viewer-panel {
+  margin-bottom: 10px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 8px 36px rgb(23 25 30 / .16);
+  max-height: calc(100dvh - 112px);
+  overflow-y: auto;
+}
+.concept-viewer-panel[hidden] { display: none; }
+.concept-viewer-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.concept-viewer-heading strong { font-size: 17px; font-weight: 500; }
+.concept-viewer-version { margin: -10px 0 16px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.concept-viewer-status { padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; }
+.concept-viewer-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px; margin: 0 -12px; border-radius: 8px; }
+.concept-viewer-link:hover { background: var(--surface-muted); }
+.concept-viewer-link:active { background: var(--secondary); }
+.concept-viewer-link small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.concept-viewer svg { width: 20px; height: 20px; flex-shrink: 0; }
+.concept-viewer-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.concept-viewer-switch button { padding: 0; border: 0; background: none; color: var(--muted); font-size: 13px; cursor: not-allowed; }
+.concept-viewer-switch > span { color: var(--muted); font-size: 12px; }
+.concept-viewer-toggle { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-left: auto; padding: 12px; border: 0; border-radius: 50%; background: var(--ink); color: var(--on-accent); box-shadow: 0 4px 20px rgb(23 25 30 / .18); }
+.concept-viewer-toggle svg { width: 24px; height: 24px; }
+.concept-viewer-toggle:hover { background: var(--on-secondary); }
+.concept-viewer-toggle:active { background: var(--muted); }
+.concept-viewer :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .concept-viewer { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
+}

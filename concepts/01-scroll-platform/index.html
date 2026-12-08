@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Динамика — конструктор инвестиционных платформ. Готовые модули, ваши процессы и ваш бренд.">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Динамика — конструктор инвестиционных платформ</title>
+  <link rel="icon" href="../../shared/brand/original-Dinamika.svg" type="image/svg+xml">
+  <link rel="preload" href="../../shared/fonts/golos.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles/main.css">
+  <script defer src="./scripts/screens.js"></script>
+  <script defer src="./scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#story-title">К содержанию</a>
+  <header class="header">
+    <a class="brand" href="#top" aria-label="Динамика — в начало"><img src="../../shared/brand/logo-wordmark.svg" width="204" height="43" alt="Динамика"></a>
+  </header>
+  <main id="top">
+    <section class="story" aria-label="Знакомство с платформой">
+      <div class="scene">
+        <div class="scene-inner">
+          <div class="copy-column">
+            <div class="hero-copy copy-state" data-copy="0">
+              <h1 id="story-title">Готовая инвестиционная платформа</h1>
+              <p class="lead">Внедряем и настраиваем базовый функционал под ваши процессы. Обеспечиваем техническое сопровождение и помогаем представить решение комиссии ЦБ.</p>
+              <div class="hero-actions"><a class="button" href="#modules" data-go="1">Запросить демонстрацию <span aria-hidden="true">→</span></a><a class="hero-secondary" href="#modules" data-go="1">Посмотреть возможности</a></div>
+            </div>
+            <div class="module-copy copy-state" data-copy="modules" hidden>
+              <div class="chapter-line"><span class="chapter-number"><span id="chapter-number">01</span><span class="chapter-total"> / 06</span></span></div>
+              <div class="copy-mask"><div id="module-text"><h2 id="module-title">Пользователи<br>и роли</h2><p class="lead" id="module-description">Регистрация, личные кабинеты, разграничение прав, профили инвесторов и эмитентов.</p></div></div>
+              <nav class="module-nav" aria-label="Модули платформы" id="module-nav"></nav>
+            </div>
+            <div class="custom-copy copy-state" data-copy="7" hidden>
+              <h2>Та же платформа.<br><span>Ваш характер.</span></h2>
+              <p class="lead">Настраивайте оформление самостоятельно или поручите адаптацию нашей команде.</p>
+              <fieldset class="color-options"><legend>Акцентный цвет <span id="color-name">Синий</span></legend><div class="swatches">
+                <button class="swatch" style="--swatch:#0052FF" type="button" data-color="blue" aria-label="Синий" aria-pressed="true"><span></span></button>
+                <button class="swatch" style="--swatch:#7040D9" type="button" data-color="purple" aria-label="Фиолетовый" aria-pressed="false"><span></span></button>
+                <button class="swatch" style="--swatch:#087F6D" type="button" data-color="green" aria-label="Зелёный" aria-pressed="false"><span></span></button>
+                <button class="swatch" style="--swatch:#282B31" type="button" data-color="black" aria-label="Графитовый" aria-pressed="false"><span></span></button>
+              </div></fieldset>
+              <fieldset class="layout-options"><legend>Композиция каталога</legend><div class="layout-buttons">
+                <button type="button" data-layout="cards" aria-pressed="true"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" aria-hidden="true"><rect x="1" y="2" width="8" height="16" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="2" width="8" height="16" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>Карточки</button>
+                <button type="button" data-layout="list" aria-pressed="false"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" aria-hidden="true"><rect x="1" y="2" width="20" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="12" width="20" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>Список</button>
+              </div></fieldset>
+              <p class="custom-note">Попробуйте. Изменения видны сразу.</p>
+            </div>
+          </div>
+          <div class="visual-column">
+            <div class="preview-stage"><div class="screen-frame" id="screen-frame"><img id="screen" src="./assets/platform/overview.svg" width="1000" height="740" alt="Обзор портфеля инвестиционной платформы" fetchpriority="high"><img id="screen-next" width="1000" height="740" alt="" aria-hidden="true" hidden></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-markers" aria-hidden="true"><span id="modules"></span><span id="customization"></span></div>
+    </section>
+    <section class="closing" aria-label="Следующий шаг"><div><h2>Основа готова.<br>Дальше — ваши задачи.</h2><p>Вы посмотрели базовые возможности «Динамики».<br>Внедрение, интеграции и запуск — следующий шаг.</p></div><a class="button button-white" href="#modules" data-go="1">Вернуться к модулям <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="footer"><a class="brand" href="#top"><img src="../../shared/brand/logo-wordmark.svg" width="172" height="36" alt="Динамика"></a><span>Конструктор инвестиционных платформ</span><span>2026</span></footer>
+  <div class="sr-only" role="status" id="design-status"></div>
+  <noscript><div class="noscript">Для просмотра возможностей включите JavaScript. Динамика — конструктор инвестиционных платформ: пользователи и роли, предложения, сделки, документы, администрирование и интеграции.</div></noscript>
+</body>
+</html>
