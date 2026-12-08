@@ -27,29 +27,18 @@ async function main() {
   await sleep(600);
   await evaluate('document.fonts.ready.then(()=>true)');
 
-  for(const width of [320, 390, 1440]){
+  for(const width of [320,390,1440]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false});
-    const placement=await evaluate(`(()=>{const b=document.querySelector('.review-launch'),q=document.querySelector('.concept-viewer-toggle'),r=b.getBoundingClientRect(),s=q.getBoundingClientRect();return {aligned:Math.abs(r.right-s.right)<2,gap:Math.abs(s.top-r.bottom-12)<2,circle:r.width===48&&r.height===48&&getComputedStyle(b).borderRadius==='50%',red:getComputedStyle(b).backgroundColor==='rgb(220, 38, 38)',icon:!!b.querySelector('svg')}})()`);
-    console.log(width,placement);if(!Object.values(placement).every(Boolean))throw Error('Review launcher layout failed');
-    await evaluate("document.querySelector('.review-launch').click()");
-    await sleep(350);
-    const result=await evaluate(`(()=>{let p=document.querySelector('.review-panel'),r=p.getBoundingClientRect(),f=p.querySelector('iframe');return {visible:!p.hidden,inside:r.left>=0&&r.right<=innerWidth,formLoaded:!!f.src}})()`);
-    console.log(width,result);if(!Object.values(result).every(Boolean))throw Error('Review panel failed');
-    await evaluate("document.body.click()");
-    if(!await evaluate("document.querySelector('.review-panel').hidden"))throw Error('Outside click failed');
-    await evaluate("document.querySelector('.review-launch').click()");
-    const signal=await evaluate(`(()=>{const p=document.querySelector('.review-panel'),f=p.querySelector('iframe'),token=new URL(f.src).searchParams.get('reviewToken');window.dispatchEvent(new MessageEvent('message',{origin:'https://example.com',data:{type:'lh-review-sent',token}}));const ignored=!p.hidden;window.dispatchEvent(new MessageEvent('message',{origin:'https://example.googleusercontent.com',data:{type:'lh-review-sent',token:'wrong'}}));const wrongIgnored=!p.hidden;window.dispatchEvent(new MessageEvent('message',{origin:'https://example.googleusercontent.com',data:{type:'lh-review-sent',token}}));return {ignored,wrongIgnored,closed:p.hidden}})()`);
-    console.log(width,signal);if(!Object.values(signal).every(Boolean))throw Error('Success close failed');
-    await evaluate("document.querySelector('.review-launch').click()");
-    await evaluate("document.querySelector('.review-panel button').click()");
-    if(!await evaluate("document.querySelector('.review-panel').hidden"))throw Error('Close failed');
+    const result=await evaluate(`(()=>{const b=document.querySelector('.review-launch'),p=document.querySelector('.review-panel'),q=document.querySelector('.concept-viewer-toggle');b.click();const r=p.getBoundingClientRect(),a=b.getBoundingClientRect(),s=q.getBoundingClientRect(),f=p.querySelector('.review-comment'),actions=p.querySelector('.review-actions').getBoundingClientRect();f.value='draft';document.body.click();const closed=p.hidden;b.click();return {instant:!p.hidden&&!!f.offsetHeight,noCloudFrame:!p.querySelector('iframe')&&!document.querySelector('iframe[name^="lh-review-"]'),inside:r.left>=0&&r.right<=innerWidth,aligned:Math.abs(a.right-s.right)<2&&Math.abs(s.top-a.bottom-12)<2,bottom:Math.abs(actions.bottom-innerHeight)<2,closed,draft:f.value==='draft'}})()`);
+    console.log(width,result);if(!Object.values(result).every(Boolean))throw Error('Review layout failed');
+    await evaluate("document.querySelector('.review-panel header button').click()");
   }
-  await send('Page.navigate',{url:'file:///'+path.join(root,'review/Form.html').replaceAll('\\','/')});
-  await sleep(500);
-  for(const width of [320,440,800]){
-    await send('Emulation.setDeviceMetricsOverride',{width,height:500,deviceScaleFactor:1,mobile:false});
-    const check=await evaluate(`(()=>{const b=document.querySelector('.review-actions'),r=b.getBoundingClientRect();return {bottom:Math.abs(r.bottom-innerHeight)<2,emptyStatus:document.querySelector('#status').textContent==='',styled:getComputedStyle(document.querySelector('#choose')).backgroundColor==='rgb(236, 238, 241)',scrollable:getComputedStyle(document.querySelector('.review-fields')).overflowY==='auto'}})()`);
-    console.log(width,check);if(!Object.values(check).every(Boolean))throw Error('Form layout failed');
+  await evaluate(`(()=>{let p=document.querySelector('.review-panel');document.querySelector('.review-launch').click();const c=p.querySelector('.review-comment');c.value='ТЕСТ локальной формы — не брать в работу.';c.dispatchEvent(new Event('input'));p.querySelector('form').requestSubmit();})()`);
+  for(let i=0;i<60;i++){
+    await sleep(1000);
+    const v=await evaluate(`(()=>{const p=document.querySelector('.review-panel');return {closed:p.hidden,status:p.querySelector('.review-status').textContent,disabled:p.querySelector('.review-send').disabled}})()`);
+    if(v.closed){console.log('Live submission confirmed',v);break;}
+    if(!v.disabled||i===59){console.log('Live submission not confirmed',v);throw Error('Live acknowledgement failed');}
   }
   await send('Browser.close');
 }

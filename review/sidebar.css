@@ -10,5 +10,23 @@
 .review-panel > header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #dfe1e5; }
 .review-panel > header strong { font-size: 20px; font-weight: 500; }
 .review-panel > header button { font-size: 28px; line-height: 1; }
-.review-panel iframe { width: 100%; flex: 1; min-height: 0; border: 0; }
+.review-panel .review-form { display:flex; flex:1; min-height:0; flex-direction:column; margin:0; }
+.review-fields { flex:1; min-height:0; overflow:auto; padding:24px; display:flex; flex-direction:column; gap:18px; }
+.review-label { display:block; font-size:15px; font-weight:500; }
+.review-comment { display:block; width:100%; min-height:220px; resize:vertical; margin-top:8px; padding:14px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:400; }
+.review-comment:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.review-drop { position:relative; border:1px dashed #a2aab8; border-radius:12px; padding:22px; text-align:center; background:var(--paper); font-size:15px; }
+.review-drop.drag { background:var(--accent-soft); }
+.review-drop small { display:block; color:var(--muted); font-size:13px; line-height:1.5; }
+.review-picker,.review-trap { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; pointer-events:none; }
+.review-choose { margin-top:14px; }
+.review-files { display:grid; gap:8px; }
+.review-file { display:flex; align-items:center; gap:10px; background:var(--surface-muted); border-radius:8px; padding:8px; font-size:13px; }
+.review-file img { width:64px; height:48px; object-fit:contain; }
+.review-file span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.review-file .button { flex:none; }
+.review-actions { flex:none; padding:16px 24px 24px; border-top:1px solid var(--line); background:var(--surface); display:grid; gap:8px; }
+.review-actions .button { width:100%; }
+.review-status { margin:0; font-size:14px; color:var(--muted); overflow-wrap:anywhere; }
+.review-status:empty { display:none; }
 @media(max-width:760px) { .review-launch { bottom: calc(var(--header-height,68px) + 84px + env(safe-area-inset-bottom)); } .mobile-menu-open .review-launch, .mobile-design-open .review-launch { visibility: hidden; } }

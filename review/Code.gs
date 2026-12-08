@@ -36,3 +36,21 @@ function submitReview(p) {
   }catch(e){if(!committed&&row&&sheet)try{sheet.getRange(row,1,1,8).clear();}catch(_){};if(!committed)created.forEach(f=>{try{f.setTrashed(true)}catch(_){}});throw e;}finally{lock.releaseLock();}
 }
 
+ 
+// Local landing posts to a hidden transport frame; only acknowledge the write.
+function doPost(e) {
+  let token = '';
+  let ok = false;
+  try {
+    const raw = e && e.parameter && e.parameter.payload;
+    if (typeof raw !== 'string' || raw.length > 36000000) throw new Error('Invalid request');
+    const message = JSON.parse(raw);
+    if (!/^[a-f0-9-]{36}$/i.test(message.token)) throw new Error('Invalid token');
+    token = message.token;
+    ok = submitReview(message.payload) === true;
+  } catch (error) {
+    console.error('Review submission failed');
+  }
+  const result = JSON.stringify({type:'lh-review-result',token:token,ok:ok});
+  return HtmlService.createHtmlOutput('<!doctype html><html><body><script>window.top.postMessage('+result+', "*");</script></body></html>').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
